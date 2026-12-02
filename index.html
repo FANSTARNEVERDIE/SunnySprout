@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #faf9fc !important;
+  --color-text: #131920 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: #0000001f !important;
+  --color-leftnav-bg: #fff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #fff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: #0000001f !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: #0000000d !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晴苗 · 校园心理陪伴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<meta name="description" content="晴苗：面向全校师生的心理陪伴智能体，提供倾诉陪伴、PHQ-9 与 GAD-7 自测、情绪日记和危机转介。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2715%27 fill=%27%23C96442%27/%3E%3C/svg%3E">
+<style>
+:root{
+--page-bg:#F5F2EA;--page-side:#EFEBE1;--page-card:#FBFAF6;--page-ink:#2B2A27;--page-ink2:#5E5B54;--page-mute:#9A968C;
+--page-line:#E3DED2;--page-accent:#C96442;--page-accent-soft:#F3E3DA;--page-danger:#A8402A;
+--page-serif:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;--page-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--page-bg);color:var(--page-ink);font-family:var(--page-sans);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.shell{display:grid;grid-template-columns:260px 1fr;height:100vh}
+aside{background:var(--page-side);border-right:1px solid var(--page-line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 22px}
+.mark{width:30px;height:30px;flex:none}
+.brand b{font-family:var(--page-serif);font-size:21px;font-weight:600;letter-spacing:.04em}
+.navi{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:9px;font-size:14.5px;color:var(--page-ink2);text-align:left;transition:background .15s}
+.navi:hover{background:#E6E1D5}.navi.on{background:#E3DDCF;color:var(--page-ink);font-weight:500}
+.navi svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6}
+.side-foot{margin-top:auto;padding:14px 12px;border-top:1px solid var(--page-line);font-size:12.5px;color:var(--page-mute);line-height:1.7}
+.side-foot strong{color:var(--page-danger);font-weight:500}
+main{overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.view{display:none;flex:1;overflow-y:auto}.view.on{display:flex;flex-direction:column}
+.col{width:100%;max-width:720px;margin:0 auto;padding:0 28px}
+/* chat */
+.welcome{padding-top:12vh;text-align:center}
+.welcome h1{font-family:var(--page-serif);font-weight:500;font-size:clamp(28px,4vw,40px);letter-spacing:.02em;line-height:1.35}
+.welcome p{color:var(--page-ink2);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:28px 0 0}
+.chip{border:1px solid var(--page-line);background:var(--page-card);border-radius:10px;padding:8px 14px;font-size:13.5px;color:var(--page-ink2);transition:border-color .15s,color .15s}
+.chip:hover{border-color:var(--page-accent);color:var(--page-ink)}
+#thread{padding:34px 0 20px;display:flex;flex-direction:column;gap:26px}
+.u{align-self:flex-end;background:#E9E4D8;padding:10px 16px;border-radius:14px;max-width:78%;white-space:pre-wrap}
+.a{display:flex;gap:14px;max-width:100%}
+.a .mark{width:26px;height:26px;margin-top:3px}
+.a .txt{white-space:pre-wrap;font-family:var(--page-serif);font-size:16px;line-height:1.9;min-width:0}
+.alert{border-left:3px solid var(--page-danger);background:#F6E6DF;padding:14px 18px;border-radius:4px 10px 10px 4px}
+.alert .txt{font-family:var(--page-sans);font-size:15px}
+.dots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--page-mute);margin-right:4px;animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%{opacity:.25}40%{opacity:1}}
+.composer-wrap{padding:8px 0 22px;background:linear-gradient(transparent,var(--page-bg) 30%)}
+.composer{background:var(--page-card);border:1px solid var(--page-line);border-radius:18px;padding:14px 14px 10px 18px;box-shadow:0 1px 0 rgba(0,0,0,.02),0 6px 24px rgba(60,50,30,.06)}
+.composer textarea{width:100%;border:none;outline:none;resize:none;background:none;font:inherit;font-size:15.5px;color:var(--page-ink);height:26px;max-height:160px}
+.composer .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.composer small{color:var(--page-mute);font-size:12px}
+.send{width:34px;height:34px;border-radius:9px;background:var(--page-accent);display:grid;place-items:center;transition:opacity .15s}
+.send:disabled{opacity:.35;cursor:default}.send svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
+/* generic page */
+.head{padding:56px 0 26px}
+.head h2{font-family:var(--page-serif);font-weight:500;font-size:clamp(26px,3.2vw,34px);line-height:1.35}
+.head p{color:var(--page-ink2);margin-top:8px;max-width:560px}
+.panel{background:var(--page-card);border:1px solid var(--page-line);border-radius:14px;padding:24px 26px;margin-bottom:16px}
+.panel h3{font-family:var(--page-serif);font-weight:500;font-size:18px;margin-bottom:6px}
+.panel .sub{color:var(--page-mute);font-size:13px}
+/* test */
+.scale{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border:1px solid var(--page-line);background:var(--page-card);border-radius:14px;margin-bottom:12px;width:100%;text-align:left;transition:border-color .15s}
+.scale:hover{border-color:var(--page-accent)}
+.scale h3{font-family:var(--page-serif);font-weight:500;font-size:18px}
+.scale p{color:var(--page-ink2);font-size:13.5px}
+.scale em{font-style:normal;color:var(--page-mute);font-size:13px;white-space:nowrap}
+.prog{height:3px;background:var(--page-line);border-radius:2px;margin:14px 0 30px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--page-accent);transition:width .3s ease-out}
+.q{font-family:var(--page-serif);font-size:clamp(21px,2.6vw,26px);line-height:1.55;margin-bottom:26px}
+.q small{display:block;font-family:var(--page-sans);font-size:13px;color:var(--page-mute);margin-bottom:10px}
+.ans{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 18px;border:1px solid var(--page-line);background:var(--page-card);border-radius:12px;margin-bottom:9px;font-size:15px;transition:border-color .15s,background .15s}
+.ans:hover{border-color:var(--page-accent);background:#FDF8F4}
+.ans b{width:24px;height:24px;border-radius:6px;border:1px solid var(--page-line);display:grid;place-items:center;font-size:12px;font-weight:500;color:var(--page-mute);flex:none}
+.back{color:var(--page-mute);font-size:13.5px;margin-top:14px}
+.score{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}
+.score b{font-family:var(--page-serif);font-size:64px;font-weight:500;line-height:1;color:var(--page-accent)}
+.score span{color:var(--page-mute)}
+.gauge{display:flex;gap:3px;margin:18px 0 8px}
+.gauge i{flex:1;height:6px;border-radius:3px;background:var(--page-line)}
+.gauge i.f{background:var(--page-accent)}
+.glabels{display:flex;justify-content:space-between;font-size:12px;color:var(--page-mute)}
+.level{font-family:var(--page-serif);font-size:22px;margin:22px 0 8px}
+.btns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{padding:9px 18px;border-radius:10px;background:var(--page-ink);color:var(--page-bg);font-size:14px}
+.btn.l{background:none;border:1px solid var(--page-line);color:var(--page-ink)}
+/* diary */
+.moods{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.mood{padding:7px 15px;border-radius:999px;border:1px solid var(--page-line);font-size:14px;color:var(--page-ink2)}
+.mood.on{background:var(--page-ink);color:var(--page-bg);border-color:var(--page-ink)}
+.slider{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--page-ink2)}
+input[type=range]{flex:1;accent-color:var(--page-accent)}
+.slider b{font-family:var(--page-serif);font-size:22px;color:var(--page-ink);width:30px;text-align:right}
+.note{width:100%;border:1px solid var(--page-line);border-radius:12px;background:var(--page-bg);padding:12px 14px;font:inherit;margin:16px 0 4px;min-height:84px;resize:vertical;outline:none;color:var(--page-ink)}
+.note:focus{border-color:var(--page-accent)}
+#chart{width:100%;height:190px;display:block;margin-top:14px}
+.insight{font-family:var(--page-serif);font-size:16px;line-height:1.9;margin-top:14px;color:var(--page-ink)}
+.entry{display:grid;grid-template-columns:78px 1fr auto;gap:14px;padding:13px 0;border-top:1px solid var(--page-line);font-size:14px}
+.entry:first-child{border-top:none}
+.entry .d{color:var(--page-mute)}.entry .v{font-family:var(--page-serif);color:var(--page-accent)}
+.empty{color:var(--page-mute);font-size:14px;padding:8px 0}
+/* resources */
+.hot{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--page-line);border:1px solid var(--page-line);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.hot div{background:var(--page-card);padding:18px 22px}
+.hot small{color:var(--page-mute);font-size:12.5px;display:block}
+.hot b{font-family:var(--page-serif);font-size:22px;font-weight:500;letter-spacing:.02em}
+.hot .big{grid-column:1/-1;background:#F6E6DF}
+.hot .big b{color:var(--page-danger)}
+.ex{padding:16px 0;border-top:1px solid var(--page-line)}.ex:first-of-type{border-top:none}
+.ex h4{font-family:var(--page-serif);font-weight:500;font-size:16.5px;margin-bottom:4px}
+.ex p{color:var(--page-ink2);font-size:14.5px}
+.fill{color:var(--page-accent);background:var(--page-accent-soft);padding:0 5px;border-radius:4px;font-size:.92em}
+.disc{text-align:center;color:var(--page-mute);font-size:12.5px;padding:20px 0 40px}
+.mtop{display:none}
+@media(max-width:780px){
+.shell{grid-template-columns:1fr}aside{display:none}
+.mtop{display:flex;gap:4px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--page-line);background:var(--page-side)}
+.mtop .navi{white-space:nowrap}
+.col{padding:0 18px}.hot{grid-template-columns:1fr}.entry{grid-template-columns:64px 1fr auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.overlay{position:fixed;inset:0;background:rgba(43,42,39,.35);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.overlay.on{display:flex}
+.modal{background:var(--page-card);border-radius:16px;padding:30px 30px 24px;max-width:500px;width:100%;box-shadow:0 20px 60px rgba(40,30,10,.18);max-height:92vh;overflow:auto}
+.modal h3{font-family:var(--page-serif);font-weight:500;font-size:24px;margin-bottom:6px}
+.modal>p{color:var(--page-ink2);font-size:14px;margin-bottom:18px}
+.ids{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.idb{border:1px solid var(--page-line);border-radius:12px;padding:14px 16px;text-align:left;transition:border-color .15s,background .15s}
+.idb:hover,.idb.on{border-color:var(--page-accent);background:#FDF8F4}
+.idb b{display:block;font-family:var(--page-serif);font-weight:500;font-size:17px}.idb span{font-size:12.5px;color:var(--page-mute)}
+.fld{display:block;margin-bottom:12px;font-size:13px;color:var(--page-ink2)}
+.fld input,.fld select{display:block;width:100%;margin-top:5px;padding:9px 12px;border:1px solid var(--page-line);border-radius:9px;background:var(--page-bg);font:inherit;font-size:14px;color:var(--page-ink);outline:none}
+.fld input:focus{border-color:var(--page-accent)}
+.who{margin-top:14px;padding:10px 12px;font-size:13px;color:var(--page-ink2);display:flex;justify-content:space-between;border-top:1px solid var(--page-line)}
+.who button{color:var(--page-accent);font-size:13px}
+.status{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--page-mute)}
+.status i{width:7px;height:7px;border-radius:50%;background:#B9B4A8}.status.live i{background:#5B8C5A}.status.err i{background:var(--page-danger)}
+.stage{display:flex;flex-direction:column;align-items:center;padding:16px 0 18px}
+.ring{width:min(320px,76vw);height:min(320px,76vw);border-radius:50%;display:grid;place-items:center;position:relative}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed #D6CFC0}
+.orb{position:absolute;inset:0;border-radius:50%;background:#EDCBBA;transform:scale(.45);transition-property:transform,background-color;transition-timing-function:ease-in-out;transition-duration:1s}
+.orb.big{background:#E3AE95}
+.orb-t{position:relative;text-align:center}
+.orb-t .ph{font-family:var(--page-serif);font-size:22px}.orb-t .ct{font-family:var(--page-serif);font-size:44px;line-height:1.15;color:var(--page-accent)}
+.rt{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.rt th,.rt td{padding:10px 4px;border-bottom:1px solid var(--page-line);text-align:left}
+.rt th{color:var(--page-mute);font-weight:400;font-size:12.5px}.rt .n{text-align:right;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--page-line);border-radius:10px;overflow:hidden;margin-top:10px}
+.kv div{background:var(--page-card);padding:14px 16px}.kv small{display:block;color:var(--page-mute);font-size:12px}.kv b{font-family:var(--page-serif);font-weight:500;font-size:22px}
+.sg{padding-left:18px;font-family:var(--page-serif);font-size:15.5px;line-height:1.9;margin-top:6px}
+@media(max-width:780px){.ids{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
+@media print{aside,.mtop,.btns,.composer-wrap,.overlay{display:none!important}.shell{display:block;height:auto}main{overflow:visible}.view{display:none!important}#v-report{display:block!important;overflow:visible}body{background:#fff}}
+
+aside{overflow-y:auto}
+.grp{font-size:11.5px;color:var(--page-mute);padding:14px 12px 4px;letter-spacing:.05em}
+.tools{display:flex;gap:6px;align-items:center}
+.mic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--page-line)}
+.mic svg{width:16px;height:16px;stroke:var(--page-ink2);fill:none;stroke-width:1.8}
+.mic.rec{background:var(--page-danger);border-color:var(--page-danger)}.mic.rec svg{stroke:#fff}
+.daily{margin:34px auto 0;max-width:520px;text-align:left;border-top:1px solid var(--page-line);padding-top:18px;display:flex;gap:18px;align-items:flex-start}
+.daily .k{flex:none;text-align:center;min-width:64px}.daily .k b{display:block;font-family:var(--page-serif);font-size:30px;font-weight:500;color:var(--page-accent);line-height:1.1}.daily .k small{color:var(--page-mute);font-size:12px}
+.daily p{font-family:var(--page-serif);font-size:15px;color:var(--page-ink2);line-height:1.8;margin:0}
+.snd{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sb{border:1px solid var(--page-line);background:var(--page-card);border-radius:14px;padding:18px 20px;text-align:left;transition:border-color .15s}
+.sb b{display:block;font-family:var(--page-serif);font-weight:500;font-size:18px}.sb span{font-size:13px;color:var(--page-mute)}
+.sb.on{border-color:var(--page-accent);background:#FDF8F4}.sb.on span{color:var(--page-accent)}
+.field{margin-bottom:18px}.field label{display:block;font-family:var(--page-serif);font-size:16px;margin-bottom:4px}
+.field .hint{font-size:13px;color:var(--page-mute);margin-bottom:8px}
+.field textarea,.field input{width:100%;border:1px solid var(--page-line);border-radius:10px;background:var(--page-bg);padding:10px 13px;font:inherit;font-size:14.5px;color:var(--page-ink);outline:none;resize:vertical}
+.field textarea{min-height:64px}.field textarea:focus,.field input:focus{border-color:var(--page-accent)}
+.dist{display:flex;flex-wrap:wrap;gap:7px}
+.dist button{padding:6px 13px;border-radius:999px;border:1px solid var(--page-line);font-size:13.5px;color:var(--page-ink2)}
+.dist button.on{background:var(--page-ink);color:var(--page-bg);border-color:var(--page-ink)}
+.distinfo{font-size:13px;color:var(--page-ink2);margin-top:8px;min-height:20px}
+.rec{padding:14px 0;border-top:1px solid var(--page-line);font-size:14px}.rec:first-child{border-top:none}
+.rec .t{color:var(--page-mute);font-size:12.5px}.rec .bal{font-family:var(--page-serif);font-size:15px;margin-top:4px}
+.drop{font-size:13px;color:var(--page-accent)}
+.art{border-top:1px solid var(--page-line);padding:16px 0}.art:first-child{border-top:none}
+.art summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;font-family:var(--page-serif);font-size:17px}
+.art summary::-webkit-details-marker{display:none}.art summary span{font-family:var(--page-sans);font-size:12.5px;color:var(--page-mute);white-space:nowrap}
+.art .body{color:var(--page-ink2);font-size:14.5px;line-height:1.9;margin-top:10px}.art .body b{color:var(--page-ink);font-weight:500}
+.search{width:100%;border:1px solid var(--page-line);border-radius:12px;background:var(--page-card);padding:11px 15px;font:inherit;outline:none;margin-bottom:14px;color:var(--page-ink)}
+.ok{border-left:3px solid #5B8C5A;background:#EAF0E6;padding:16px 20px;border-radius:4px 12px 12px 4px;margin-bottom:16px}
+.ok h3{font-family:var(--page-serif);font-weight:500;font-size:18px}
+.streak{display:flex;gap:4px;margin-top:12px}.streak i{flex:1;height:30px;border-radius:5px;background:var(--page-line)}.streak i.f{background:var(--page-accent)}
+body.dark{--page-bg:#1F1E1B;--page-side:#262521;--page-card:#2A2925;--page-ink:#ECE8DF;--page-ink2:#BDB7AA;--page-mute:#8A857A;--page-line:#3A3833;--page-accent:#D97757;--page-accent-soft:#4A3329;--page-danger:#E08066}
+body.dark .navi:hover{background:#2F2D29}body.dark .navi.on{background:#34322D}body.dark .u{background:#34322D}
+body.dark .alert,body.dark .hot .big{background:#3A2A24}body.dark .ans:hover,body.dark .idb:hover,body.dark .idb.on,body.dark .sb.on{background:#33291F}
+body.dark .ok{background:#26301F}body.dark .orb{background:#6A4636}body.dark .orb.big{background:#9A5E45}
+@media(max-width:780px){.snd{grid-template-columns:1fr}.daily{flex-direction:column;gap:8px}}
+
+/* ===== landing-page-design rules layer ===== */
+:root{--page-serif:"Manrope","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--page-sans:"Manrope","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+body{font-size:16px;line-height:24px}
+h1,h2,h3,h4{text-wrap:balance;font-weight:600}p,li,.txt{text-wrap:pretty}
+*{font-style:normal!important}
+button,.chip,.ans,.scale,.sb,.idb,.mood,.navi,.btn,.send,.dist button{transition:background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease),transform .5s var(--ease),opacity .3s var(--ease)!important}
+button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--page-accent);outline-offset:2px}
+.composer-wrap{background:var(--page-bg)}
+.alert{border:1px solid #E3B3A3;border-radius:12px}
+.ok{border:1px solid #BFD3B8;border-radius:12px}
+body.dark .alert{border-color:#6A3D30}body.dark .ok{border-color:#3E5236}
+.welcome h1{font-size:48px;line-height:48px}
+.head h2{font-size:36px;line-height:40px}
+.q{font-size:24px;line-height:32px}
+.panel h3,.scale h3,.level{font-size:20px;line-height:28px}
+.a .txt{font-size:16px;line-height:28px}
+.score b{font-size:60px;line-height:60px}
+.hot b,.kv b,.daily .k b{font-size:24px;line-height:32px}
+.navi,.chip,.ans,.btn{font-size:14px;line-height:20px}
+.btn{padding:8px 12px;font-weight:600}
+.sub,.disc,small,.glabels,.status,.grp{font-size:12px;line-height:16px}
+.panel{padding:24px}.col{padding:0 32px}
+@media(max-width:780px){.welcome h1{font-size:30px;line-height:36px}.head h2{font-size:24px;line-height:32px}.col{padding:0 16px}}
+/* toast */
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,16px);opacity:0;background:var(--page-ink);color:var(--page-bg);padding:12px 16px;border-radius:12px;font-size:14px;line-height:20px;z-index:80;pointer-events:none;transition:opacity .3s var(--ease),transform .5s var(--ease);max-width:min(480px,90vw)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.field.err textarea,.field.err input{border-color:var(--page-danger)}
+.ferr{color:var(--page-danger);font-size:12px;line-height:16px;margin-top:4px;min-height:16px}
+/* landing */
+#v-home{background:var(--page-bg)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--page-ink);color:var(--page-bg);padding:8px 12px;border-radius:8px;z-index:90}.skip:focus{left:8px}
+.lnav{position:sticky;top:16px;z-index:20;margin:16px auto 0;width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:16px;padding:8px 8px 8px 16px;border-radius:16px;border:1px solid var(--page-line);background:rgba(251,250,246,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+body.dark .lnav{background:rgba(42,41,37,.72)}
+.lnav b{font-size:16px;line-height:24px;font-weight:600;display:flex;align-items:center;gap:8px}.lnav b .mark{width:24px;height:24px}
+.lnav a{font-size:14px;line-height:20px;color:var(--page-ink2);text-decoration:none}.lnav a:hover{color:var(--page-ink)}
+.lw{max-width:1080px;margin:0 auto;padding:0 32px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:96px 0 80px}
+.hero h1{font-size:60px;line-height:60px;font-weight:600;max-width:680px;background:linear-gradient(90deg,#2B2A27,#66625A);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.dark .hero h1{background-image:linear-gradient(90deg,#FFFFFF,#9B9B9B)}
+.hero p.sub2{font-size:18px;line-height:28px;color:var(--page-ink2);max-width:680px;margin-top:24px}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:32px;background:var(--page-accent);color:#fff;padding:12px 24px;border-radius:12px;font-size:16px;line-height:24px;font-weight:600}
+.cta:hover{background:#B5573A}
+.proof{margin-top:24px;font-size:14px;line-height:20px;color:var(--page-mute);display:flex;gap:16px;flex-wrap:wrap}
+.proof span{display:flex;align-items:center;gap:8px}.proof i{width:6px;height:6px;border-radius:50%;background:var(--page-accent);display:inline-block}
+.mock{background:var(--page-card);border:1px solid var(--page-line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.mock .mu{align-self:flex-end;background:#E9E4D8;padding:8px 12px;border-radius:12px;font-size:14px;line-height:20px;max-width:80%}
+body.dark .mock .mu{background:#34322D}
+.mock .mb{display:flex;gap:8px;font-size:14px;line-height:24px;color:var(--page-ink)}.mock .mb .mark{width:24px;height:24px;flex:none}
+.mock .mt{display:flex;gap:8px;flex-wrap:wrap}.mock .mt span{font-size:12px;line-height:16px;padding:4px 8px;border:1px solid var(--page-line);border-radius:8px;color:var(--page-ink2)}
+.mock{min-height:300px}.mock .mu,.mock .mb,.mock .mt{transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.mock .hide{opacity:0;transform:translateY(8px)}
+.lsec{padding:80px 0;border-top:1px solid var(--page-line)}
+.lsec h2{font-size:36px;line-height:40px;font-weight:600;max-width:680px}
+.lsec>.lw>p.lead{font-size:18px;line-height:28px;color:var(--page-ink2);max-width:680px;margin-top:16px}
+.pain{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+.pain h3{font-size:20px;line-height:28px;font-weight:600;margin-bottom:12px}
+.pain p{font-size:16px;line-height:24px;color:var(--page-ink2)}
+.bene{margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--page-line);border-radius:16px;overflow:hidden}
+.bene div{padding:32px;border-right:1px solid var(--page-line);border-bottom:1px solid var(--page-line);background:var(--page-card)}
+.bene div:nth-child(2n){border-right:none}.bene div:nth-last-child(-n+1){border-bottom:none}
+.bene div.wide{grid-column:1/-1;border-right:none}
+.bene h3{font-size:18px;line-height:28px;font-weight:600}.bene p{font-size:14px;line-height:20px;color:var(--page-ink2);margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+.steps b{display:block;font-size:30px;line-height:36px;font-weight:600;color:var(--page-accent)}
+.steps h3{font-size:18px;line-height:28px;font-weight:600;margin-top:16px}.steps p{font-size:14px;line-height:20px;color:var(--page-ink2);margin-top:8px}
+.tag{padding:128px 0}
+.tag p{font-size:48px;line-height:56px;font-weight:600;max-width:680px}
+.tag .w{color:var(--page-ink);opacity:.28;transition:opacity .5s var(--ease)}.tag .w.on{opacity:1}
+.faq{margin-top:32px;max-width:760px}
+.faq details{border-top:1px solid var(--page-line);padding:24px 0}.faq details:last-child{border-bottom:1px solid var(--page-line)}
+.faq summary{list-style:none;cursor:pointer;font-size:18px;line-height:28px;font-weight:500;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--page-mute);transition:transform .5s var(--ease)}.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{font-size:16px;line-height:24px;color:var(--page-ink2);margin-top:12px}
+.final{text-align:left;padding:96px 0}
+.lfoot{border-top:1px solid var(--page-line);padding:32px 0 48px;font-size:12px;line-height:16px;color:var(--page-mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.lfoot a{color:var(--page-mute)}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.rv.in{opacity:1;transform:none}
+.shell.landing aside,.shell.landing .mtop{display:none}.shell.landing{grid-template-columns:1fr}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:64px 0 48px;gap:32px}.hero h1{font-size:36px;line-height:40px}.pain,.steps,.bene{grid-template-columns:1fr}.bene div{border-right:none}.lsec{padding:64px 0}.lsec h2{font-size:30px;line-height:36px}.tag{padding:80px 0}.tag p{font-size:30px;line-height:36px}.lw{padding:0 16px}.lnav a.hm{display:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.tag .w{opacity:1}}
+
+.pcard{border-left:3px solid var(--page-line);padding:14px 18px;margin-bottom:12px;border-radius:4px 10px 10px 4px;background:var(--page-bg)}
+.pcard.a1{border-color:#5B8C5A}.pcard.a2{border-color:#4A90D9}.pcard.a3{border-color:var(--page-accent)}.pcard.a4{border-color:#9A6FB0}
+.pcard h4{font-family:var(--page-serif);font-size:15px;font-weight:500;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.pcard p{font-size:14.5px;line-height:1.8;color:var(--page-ink2)}
+.wordcloud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0}
+.wtag{padding:4px 12px;border-radius:999px;background:var(--page-accent-soft);color:var(--page-accent)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.cmp>div{text-align:center;padding:16px;border-radius:10px;background:var(--page-bg);border:1px solid var(--page-line)}
+.cmp b{display:block;font-family:var(--page-serif);font-size:26px;color:var(--page-accent)}
+.cmp small{color:var(--page-mute);font-size:12px}
+.cmp .arrow{display:flex;align-items:center;justify-content:center;color:var(--page-mute);font-size:20px}
+@media(max-width:780px){.cmp{grid-template-columns:1fr}}
+</style></head><body>
+<div class="shell landing" id="shell">
+<aside>
+<div class="brand"><svg class="mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#C96442"></circle><path d="M9 18.5c2 3 4.4 4.5 7 4.5s5-1.5 7-4.5" stroke="#FBFAF6" stroke-width="2.2" fill="none" stroke-linecap="round"></path><circle cx="16" cy="11.5" r="3.2" fill="#FBFAF6"></circle></svg><b>晴苗</b></div>
+<div class="grp">核心功能</div>
+<button class="navi" id="toHome"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"></path></svg>作品介绍</button>
+<button class="navi on" data-v="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"></path></svg>聊聊心事</button>
+<button class="navi" data-v="test"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h3"></path></svg>心理自测</button>
+<button class="navi" data-v="res"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"></path></svg>求助与资源</button>
+<div class="grp">自助工具</div>
+<button class="navi" data-v="diary"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"></path></svg>情绪日记</button>
+<button class="navi" data-v="cbt"><svg viewBox="0 0 24 24"><path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"></path></svg>想法整理</button>
+<button class="navi" data-v="persp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 M12 2v20 M12 12l-6-4 M12 12l6 4"></path></svg>换个角度看</button>
+<button class="navi" data-v="good"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4 1.3 6L12 16.4 6.6 19.3l1.3-6-4.5-4 6-.7z"></path></svg>三件好事</button>
+<button class="navi" data-v="breath"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>呼吸练习</button>
+<button class="navi" data-v="sound"><svg viewBox="0 0 24 24"><path d="M4 10v4 M8 7v10 M12 4v16 M16 8v8 M20 11v2"></path></svg>放松声音</button>
+<div class="grp">我的记录</div>
+<button class="navi" data-v="report"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z M10 13h5 M10 17h5"></path></svg>我的报告</button>
+<button class="navi" data-v="learn"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"></path></svg>心理科普</button>
+<div class="grp">设置</div>
+<button class="navi" id="themeBtn"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg><span id="themeTxt">夜间模式</span></button>
+
+<div class="who"><span id="whoTxt">身份：未选择</span><button id="whoBtn">切换</button></div>
+<div class="side-foot">此刻很难受？<br><strong>心理援助热线 12356</strong><br>希望24热线 400-161-9995</div>
+</aside>
+<main>
+<div class="mtop"><button class="navi" data-v="chat">聊聊心事</button><button class="navi" data-v="test">心理自测</button><button class="navi" data-v="diary">情绪日记</button><button class="navi" data-v="res">求助与资源</button><button class="navi" data-v="breath">呼吸练习</button><button class="navi" data-v="report">我的报告</button><button class="navi" data-v="sound">放松声音</button><button class="navi" data-v="cbt">想法整理</button><button class="navi" data-v="persp">换个角度看</button><button class="navi" data-v="good">三件好事</button><button class="navi" data-v="learn">心理科普</button></div>
+
+<section class="view on" id="v-home">
+<a class="skip" href="#lmain">跳到主要内容</a>
+<nav class="lnav" aria-label="作品介绍导航"><b><svg class="mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#C96442"></circle><path d="M9 18.5c2 3 4.4 4.5 7 4.5s5-1.5 7-4.5" stroke="#FBFAF6" stroke-width="2.2" fill="none" stroke-linecap="round"></path><circle cx="16" cy="11.5" r="3.2" fill="#FBFAF6"></circle></svg>晴苗</b>
+<a class="hm" href="#l-why">为什么做</a><a class="hm" href="#l-what">能做什么</a><a class="hm" href="#l-faq">常见问题</a><button class="btn" data-enter="">开始体验</button></nav>
+<div id="lmain">
+<div class="lw"><div class="hero">
+<div><h1>深夜睡不着的时候，<br>有人陪你聊聊</h1>
+<p class="sub2">晴苗记住你最近的心情和测评结果，聊天时会主动接上——而不是每次都从零开始的客套话。两分钟完成 PHQ-9 / GAD-7 自测，分数偏高时一步直达预约咨询。</p>
+<button class="cta" data-enter="">开始和晴苗聊聊</button>
+<div class="proof"><span><i></i>采用 PHQ-9 与 GAD-7 国际通用量表</span><span><i></i>匿名使用，记录只存在你的设备</span><span><i></i>全国大学生焦虑风险检出率 45.28%<sup style="font-size:10px">[1]</sup></span></div></div>
+<div class="mock" aria-hidden="true">
+<div class="mu">马上期末了，我好焦虑，感觉要挂科</div>
+<div class="mb"><svg class="mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#C96442"></circle><path d="M9 18.5c2 3 4.4 4.5 7 4.5s5-1.5 7-4.5" stroke="#FBFAF6" stroke-width="2.2" fill="none" stroke-linecap="round"></path><circle cx="16" cy="11.5" r="3.2" fill="#FBFAF6"></circle></svg><span>快考试了心里发慌，其实说明你很在乎。最让你担心的是哪一门？我们先一起做四轮呼吸，让心跳慢下来。</span></div>
+<div class="mt"><span>4·7·8 呼吸练习</span><span>GAD-7 焦虑自测</span><span>预约心理咨询</span></div></div>
+</div></div>
+<section class="lsec rv" id="l-why"><div class="lw"><h2>很多人需要帮助，却没有开口</h2>
+<p class="lead">《2022年中国国民心理健康报告》对大学生群体的调查显示，抑郁风险检出率为 21.48%，焦虑风险检出率为 45.28%。学校的心理咨询名额有限、要提前预约，很多人也不愿意主动走进心理中心。</p>
+<div class="pain"><div><h3>困扰往往出现在深夜</h3><p>心理中心通常朝九晚五、提前预约，但失眠、焦虑在晚上十点以后最容易找上门。晴苗全天在线，当下就能接住情绪，不用等到明天。</p></div>
+<div><h3>陪聊之后，还要有下一步</h3><p>光安慰解决不了问题。晴苗在对话里识别到持续的低落或焦虑后，会主动引导去做 PHQ-9 / GAD-7 自测，测评结果偏高时直接给出预约入口，而不是停在「多喝热水」式的安慰。</p></div></div>
+<p class="src" style="margin-top:16px">数据来源：《2022年中国国民心理健康报告》 <a href="https://www.cord.distantreader.org/stacks/journals-ojs/jischp/jischp-318.pdf" style="color:inherit">[原文]</a></p></div></section>
+<section class="lsec rv" id="l-what"><div class="lw"><h2>从倾诉到求助，每一步都有工具</h2>
+<div class="bene">
+<div><h3>记得住上下文的陪伴对话</h3><p>晴苗会参考你最近一次的情绪日记和测评分数开场，比如「上次聊到实验压力，这几天好些了吗」，而不是每轮都重新寒暄。新生、本科生、毕业生、研究生、教职工五种身份各有专属话题。</p></div>
+<div><h3>两分钟心理自测</h3><p>PHQ-9 情绪低落筛查与 GAD-7 焦虑筛查，自动计分、分级并给出建议。</p></div>
+<div><h3>情绪日记与想法整理</h3><p>记录每日心情生成七天曲线；用认知行为疗法的思维记录表，把困住你的念头写下来重新看。</p></div>
+<div><h3>呼吸练习与放松声音</h3><p>跟着圆圈完成 4·7·8 或箱式呼吸；雨声、海浪、颂钵等六种声音，帮你隔开喧闹。</p></div>
+<div class="wide"><h3>双重危机识别，且各功能相互联动</h3><p>对话中出现自伤或轻生的表达，或 PHQ-9 第 9 题得分不为零，晴苗会立即停下普通对话，给出心理援助热线和学校心理中心的联系方式。测评做完可以一键记入情绪日记；日记连续走低时，晴苗会在下次对话主动问起；「我的报告」汇总测评、日记和想法整理，生成给自己或心理老师看的小结。</p></div>
+</div></div></section>
+<section class="lsec rv"><div class="lw"><h2>三步开始</h2>
+<div class="steps"><div><b>01</b><h3>选择你的身份</h3><p>第一次打开时选择身份，快捷问题和回应会随之调整。</p></div>
+<div><b>02</b><h3>说说此刻的感受</h3><p>打字或语音输入都可以。也可以直接去做一份自测。</p></div>
+<div><b>03</b><h3>按需要往前走一步</h3><p>做练习、写日记，或者提交预约，让心理中心的老师联系你。</p></div></div></div></section>
+<section class="tag"><div class="lw"><p id="tagline">每五个同学里，就有一个人正被焦虑困扰。<br>晴苗记得住你上次说的事，陪你走下一步。</p></div></section>
+<section class="lsec rv" id="l-faq"><div class="lw"><h2>常见问题</h2><div class="faq">
+<details><summary>晴苗是心理医生吗？</summary><p>不是。晴苗是陪伴者，不做诊断，也不推荐药物。需要专业帮助时，它会把你引导到学校心理中心或医院。</p></details>
+<details><summary>我说的话会被别人看到吗？</summary><p>不会。日记、测评和对话记录只保存在你自己的浏览器里，不会上传到任何服务器。</p></details>
+<details><summary>测评结果准吗？</summary><p>PHQ-9 和 GAD-7 是国际通用的自评筛查量表，能反映近两周的状态，但不能代替医生的诊断。</p></details>
+<details><summary>如果我现在很难受怎么办？</summary><p>请立即拨打全国心理援助热线 12356，或希望24热线 400 161 9995。情况紧急请拨打 110 或 120。</p></details>
+<details><summary>教职工可以用吗？</summary><p>可以。选择「教职工」身份后，晴苗会围绕工作压力、职业倦怠和家庭平衡来回应。</p></details>
+<details><summary>需要下载或注册吗？</summary><p>不需要。打开网页就能用，不收集姓名和学号。</p></details>
+</div></div></section>
+<section class="final"><div class="lw"><h2 style="font-size:36px;line-height:40px;font-weight:600;max-width:680px">今天过得怎么样？<br>和晴苗说说吧</h2><button class="cta" data-enter="">开始和晴苗聊聊</button></div></section>
+<div class="lw"><footer class="lfoot"><span>晴苗 · 第一届「农芯智」AI 智能体创新大赛参赛作品</span><span><a href="#" data-priv="">隐私说明</a> · 不提供医学诊断 · 心理援助热线 12356</span></footer></div>
+</div></section>
+<section class="view" id="v-chat">
+<div class="col" style="flex:1">
+<div class="welcome" id="welcome"><h1 id="greet">晚上好，今天过得怎么样？</h1><p>学习、科研、感情、工作里的事，都可以慢慢说。这里不评判，也不着急。</p>
+<div class="chips" id="chips"></div><div class="daily"><div class="k"><b id="streakN">1</b><small>连续陪伴天数</small></div><p id="quote"></p></div></div>
+<div id="thread"></div></div>
+<div class="composer-wrap"><div class="col"><div class="composer">
+<textarea id="ipt" rows="1" placeholder="想说点什么……"></textarea>
+<div class="row"><small>晴苗是陪伴者，不是医生。紧急情况请拨打 12356 或 120</small><span class="tools"><button class="send" id="sendBtn" disabled="" aria-label="发送"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button></span></div>
+</div></div></div>
+</section>
+
+<section class="view" id="v-test"><div class="col" id="testBox"></div></section>
+
+<section class="view" id="v-diary"><div class="col">
+<div class="head"><h2>把今天的心情记下来</h2><p>坚持记录一周，你会看见自己情绪的起伏规律。</p></div>
+<div class="panel"><h3>今天的心情</h3>
+<div class="moods" id="moods"></div>
+<div class="slider">心情指数<input type="range" id="lv" min="1" max="10" value="6"><b id="lvv">6</b></div>
+<textarea class="note" id="dtxt" placeholder="今天发生了什么？哪怕一句话也好。"></textarea>
+<div class="btns"><button class="btn" id="saveBtn">记下来</button><button class="btn l" id="demoBtn">载入一周示例</button></div></div>
+<div class="panel"><h3 id="chartTitle">近七天的情绪</h3><span class="sub">心情指数 1 到 10</span><canvas id="chart"></canvas><p class="insight" id="insight"></p></div>
+<div class="panel"><h3>记录</h3><div id="list" style="margin-top:8px"></div></div>
+<div class="disc">记录只保存在你自己的设备上。</div>
+</div></section>
+
+<section class="view" id="v-res"><div class="col">
+<div class="head"><h2>需要帮助时，有人在</h2><p>主动求助不是脆弱，而是照顾自己的方式。以下渠道均可匿名咨询。</p></div>
+<div class="hot">
+<div class="big"><small>情况紧急，请立即拨打</small><b>110 / 120</b></div>
+<div><small>全国心理援助热线</small><b>12356</b></div>
+<div><small>希望24热线（24小时）</small><b>400-161-9995</b></div>
+<div><small>安农心理健康中心</small><b>0551-65782215</b></div>
+<div><small>备用电话</small><b>0551-65786445</b></div>
+</div>
+<div class="panel"><h3>校内资源</h3>
+<div class="ex"><h4>心理咨询预约</h4><p>地址：学生心理健康教育与咨询中心 201 接待室<br>开放时间：周一至周五工作时间<br>电话预约：0551-65782215 / 0551-65786445<br>微信预约：关注「安农e学工」→「心理预约」<br>提前至少一天预约，每次咨询约 50 分钟，全程保密。</p></div>
+<div class="ex"><h4>学院二级心理辅导站</h4><p>各学院均设有二级心理辅导站，可先联系本学院辅导员，由辅导员协助对接心理中心。</p></div>
+<div class="ex"><h4>团体辅导与主题活动</h4><p>心理健康教育课程（人际交往、情绪管理、压力应对、恋爱心理等）；心理测试；团体辅导与素质拓展；主题讲座与心理委员培训；5·25 心理健康月等。</p></div></div>
+<div class="panel"><h3>随时可做的放松练习</h3><div id="relax"></div></div>
+<div class="panel"><h3>安徽农业大学学生心理健康教育与咨询中心</h3><div class="ex"><h4>中心简介</h4><p>成立于2004年，构建"心理健康教育—心理辅导—心理咨询—危机预警—危机干预"五级工作体系，以及"校心理中心—学院辅导站—班级心理委员—寝室心理信息员"四级危机干预网络。</p></div><div class="ex"><h4>功能室</h4><p>心理咨询室（含朋辈辅导室）、团体辅导室、心理沙盘室、心理测评室、音乐放松室、3D宣泄室、心理行为训练室等。</p></div><div class="ex"><h4>主要服务</h4><p>心理健康教育课程、心理测试（个性、职业、心理健康）、心理咨询（人际适应、恋爱情感、情绪压力、就业发展、自我认知）、团体辅导与素质拓展、主题讲座与心理委员培训。</p></div></div>
+<div class="disc">「晴苗」不提供医学诊断。测评结果仅供自我了解。</div>
+</div></section>
+<section class="view" id="v-breath"><div class="col">
+<div class="head"><h2>跟着圆圈，慢慢呼吸</h2><p>圆圈变大时吸气，停住时屏息，变小时呼气。做完四轮，心跳会慢下来。</p></div>
+<div class="moods" id="bmodes"></div>
+<div class="stage"><div class="ring"><div class="orb" id="orb"></div><div class="orb-t"><div class="ph" id="bphase">准备好了吗</div><div class="ct" id="bcount">&nbsp;</div></div></div>
+<p id="bround" style="color:var(--page-mute);font-size:13.5px;margin-top:18px;min-height:24px"></p>
+<div class="btns" style="justify-content:center;margin-top:8px"><button class="btn" id="bstart">开始</button></div></div>
+<div class="panel"><h3 id="bdt"></h3><p id="bdd" style="color:var(--page-ink2);font-size:14.5px"></p></div><div class="disc"></div></div></section>
+<section class="view" id="v-report"><div class="col">
+<div class="head"><h2>我的心理状态报告</h2><p>汇总你的测评和近七天的情绪日记。可以下载保存，也可以带给心理老师作为参考。</p></div>
+<div id="report"></div>
+<div class="btns" style="margin:6px 0 50px"><button class="btn" id="dlRep">下载报告</button><button class="btn l" id="printRep">打印 / 存为 PDF</button></div></div></section>
+<section class="view" id="v-sound"><div class="col">
+<div class="head"><h2>用声音隔开喧闹</h2><p>图书馆太吵、宿舍睡不着时，戴上耳机听一会儿。声音由网页实时合成，可以几种叠加播放。</p></div>
+<div class="snd" id="snd"></div>
+<div class="panel" style="margin-top:16px"><div class="slider">音量<input type="range" id="vol" min="0" max="100" value="60"><b id="volv">60</b></div>
+<div class="slider" style="margin-top:12px">定时关闭<select id="sleepT" style="flex:1;padding:7px 10px;border:1px solid var(--page-line);border-radius:8px;background:var(--page-bg);color:var(--page-ink);font:inherit"><option value="0">不定时</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="60">60 分钟</option></select></div>
+<p id="sndInfo" style="color:var(--page-mute);font-size:13px;margin-top:12px"></p></div><div class="disc"></div></div></section>
+<section class="view" id="v-cbt"><div class="col">
+<div class="head"><h2>换个角度看那个念头</h2><p>认知行为疗法里的「思维记录表」：把让你难受的想法写下来，检查证据，找到一个更平衡的说法。</p></div>
+<div class="panel">
+<div class="field"><label>1. 发生了什么？</label><div class="hint">只写事实，比如「组会上导师说我的数据有问题」</div><textarea id="c1"></textarea></div>
+<div class="field"><label>2. 当时脑子里冒出了什么想法？</label><div class="hint">比如「我根本不适合做科研」</div><textarea id="c2"></textarea></div>
+<div class="field"><label>3. 这个想法让你有多难受？</label><div class="slider"><input type="range" id="c3" min="0" max="100" value="70"><b id="c3v">70</b></div></div>
+<div class="field"><label>4. 它可能落入了哪些思维陷阱？</label><div class="dist" id="dist"></div><div class="distinfo" id="distInfo">点一下可以看解释，可多选。</div></div>
+<div class="field"><label>5. 支持这个想法的证据</label><textarea id="c5"></textarea></div>
+<div class="field"><label>6. 不支持这个想法的证据</label><div class="hint">如果好朋友遇到同样的事，你会怎么劝他？</div><textarea id="c6"></textarea></div>
+<div class="field"><label>7. 一个更平衡的想法</label><textarea id="c7" placeholder="比如「这次数据有问题，说明这一步要改进，不代表我不适合科研」"></textarea>
+<button class="drop" id="aiBal" style="margin-top:6px">让晴苗帮我想一个</button></div>
+<div class="field"><label>8. 现在，你有多难受？</label><div class="slider"><input type="range" id="c8" min="0" max="100" value="40"><b id="c8v">40</b></div></div>
+<div class="btns"><button class="btn" id="cbtSave">保存这次整理</button></div></div>
+<div class="panel"><h3>整理记录</h3><div id="cbtList" style="margin-top:6px"></div></div><div class="disc"></div></div></section>
+<section class="view" id="v-good"><div class="col">
+<div class="head"><h2>今天有哪三件好事？</h2><p>积极心理学的「三件好事」练习：每晚写下三件顺利的小事，坚持一周，幸福感会明显提升。</p></div>
+<div class="panel"><h3>今天</h3><span class="sub">再小的事也算：食堂阿姨多打了一勺菜、实验跑通了一步</span>
+<div style="margin-top:14px"><input class="search" id="g1" placeholder="第一件"><input class="search" id="g2" placeholder="第二件"><input class="search" id="g3" placeholder="第三件"></div>
+<div class="btns" style="margin-top:4px"><button class="btn" id="gSave">记下来</button></div></div>
+<div class="panel"><h3 id="gTitle">最近七天</h3><div class="streak" id="gStreak"></div><div id="gList" style="margin-top:12px"></div></div><div class="disc"></div></div></section>
+<section class="view" id="v-learn"><div class="col">
+<div class="head"><h2>读懂自己的情绪</h2><p>常见心理困扰的表现、原因和应对方法。读完还有疑问，可以去和晴苗聊聊。</p></div>
+<input class="search" id="lq" placeholder="搜索，比如：失眠、导师、焦虑">
+<div class="panel" id="arts"></div><div class="disc">内容整理自心理健康科普资料，不能替代专业咨询。</div></div></section>
+
+
+
+<section class="view" id="v-persp"><div class="col">
+<div class="head"><h2>换个角度看</h2><p>同一件事，换四个视角看看。有时候困住我们的不是事情本身，而是只有一个角度。</p></div>
+<div class="panel">
+<div class="field"><label>说说困住你的这件事</label><div class="hint">越具体越好，比如"室友总是半夜打游戏，我说了也没用"</div><textarea id="pIssue" placeholder="具体发生了什么……"></textarea></div>
+<div class="btns"><button class="btn" id="pGen">生成四个角度</button></div></div>
+<div id="pResult"></div>
+<div class="panel"><h3>以前换过角度的事</h3><div id="pList" style="margin-top:8px"></div></div>
+<div class="disc"></div></div></section>
+</main></div>
+<div class="overlay" id="idModal"><div class="modal"><h3>先认识一下你</h3><p>选择你的身份，晴苗会更懂你正在经历什么。只保存在你的设备上。</p><div class="ids" id="ids"></div></div></div>
+<script>
+(function(){
+var E=function(id){return document.getElementById(id)};
+var MEM={};
+(function(){try{var v=window.localStorage.getItem('xq_ver');if(v!=='v2'){var keys=['xq_diary','xq_tests','xq_cbt','xq_good','xq_book','xq_id','xq_streak','xq_last','xq_cfg'];keys.forEach(function(k){window.localStorage.removeItem(k)});window.localStorage.setItem('xq_ver','v2')}
+if(v!=='v3'){window.localStorage.removeItem('xq_cfg');window.localStorage.setItem('xq_ver','v3')}}catch(e){}})();
+var MEM={};var store={get:function(k){try{var v=window.localStorage.getItem(k);if(v!==null)return v}catch(e){}return k in MEM?MEM[k]:null},set:function(k,v){MEM[k]=v;try{window.localStorage.setItem(k,v)}catch(e){}}};
+var MARK='<svg class="mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#C96442"/><path d="M9 18.5c2 3 4.4 4.5 7 4.5s5-1.5 7-4.5" stroke="#FBFAF6" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="11.5" r="3.2" fill="#FBFAF6"/></svg>';
+var HOOK={};function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* nav */
+function go(v){document.querySelectorAll('.navi').forEach(function(n){n.classList.toggle('on',n.getAttribute('data-v')===v)});
+document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v)});
+if(v==='diary')drawDiary();if(v==='test')testHome();if(v==='report')drawReport();if(v!=='breath')stopBreath();if(HOOK[v])HOOK[v]();}
+document.querySelectorAll('.navi[data-v]').forEach(function(n){n.addEventListener('click',function(){go(n.getAttribute('data-v'))})});
+
+var h=new Date().getHours();
+(function(){var base=h<6?'夜深了，还没睡吗？':h<11?'早上好，今天感觉怎么样？':h<14?'中午好，休息一下吧':h<18?'下午好，今天过得怎么样？':'晚上好，今天过得怎么样？';
+try{var dy=JSON.parse(store.get('xq_diary')||'[]'),ts=JSON.parse(store.get('xq_tests')||'[]');
+if(dy.length){var last=dy[dy.length-1];E('greet').textContent='上次你说「'+last.t.slice(0,16)+(last.t.length>16?'…':'')+'」，现在感觉怎么样？';return}
+if(ts.length){var lt=ts[ts.length-1];E('greet').textContent='上次做了 '+lt.n+'，'+lt.l+'。今天过得怎么样？';return}}catch(e){}
+E('greet').textContent=base})();
+
+/* relax */
+var RELAX=[['4-7-8 呼吸法','用鼻子吸气默数 4 秒，屏住呼吸 7 秒，再用嘴缓缓呼气 8 秒。重复四轮，心跳会慢下来。'],['5-4-3-2-1 着陆','说出看到的 5 样东西、摸到的 4 样、听到的 3 种声音、闻到的 2 种气味、尝到的 1 种味道，把自己带回当下。'],['渐进式肌肉放松','从脚开始绷紧肌肉 5 秒，再完全放松 10 秒，依次向上到小腿、大腿、腹部、手臂、肩膀和面部。'],['三分钟正念','闭上眼，只关注呼吸。念头出现时不评判，轻轻注意到它，再把注意力带回呼吸。']];
+E('relax').innerHTML=RELAX.map(function(r){return '<div class="ex"><h4>'+r[0]+'</h4><p>'+r[1]+'</p></div>'}).join('');
+
+/* chat */
+var CRISIS=/(自杀|轻生|不想活|活着没意思|活着没意义|想死|去死|结束生命|割腕|跳楼|安眠药|伤害自己|自残|自伤|想消失|离开这个世界|活不下去|杀了|报复社会)/;
+var CRISIS_MSG='我听到了。你现在一定非常痛苦，谢谢你愿意告诉我。你的安全，比任何事情都重要。\n\n你现在安全吗？身边有人陪着你吗？\n\n请现在就联系能帮到你的人：\n· 全国心理援助热线　12356\n· 希望24热线　400-161-9995\n· 安农心理健康中心  0551-65782215\n· 情况紧急，请立刻拨打 110 或 120\n\n也请马上告诉辅导员、室友或家人，不要一个人待着。我会一直在这里陪你说话。';
+function reply(t){if(CRISIS.test(t))return[CRISIS_MSG,true];
+return['晴苗现在有点连不上，稍后再试一次？',false]}
+var thread=E('thread'),ipt=E('ipt'),sendBtn=E('sendBtn'),scroller=E('v-chat');
+function bottom(){scroller.scrollTop=scroller.scrollHeight}
+function addUser(t){var d=document.createElement('div');d.className='u';d.textContent=t;thread.appendChild(d);bottom()}
+function addBot(){var d=document.createElement('div');d.className='a';d.innerHTML=MARK+'<div class="txt"><span class="dots"><span></span><span></span><span></span></span></div>';thread.appendChild(d);bottom();return d}
+function typeOut(el,text,done){var i=0;el.textContent='';var t=setInterval(function(){i+=2;el.textContent=text.slice(0,i);bottom();if(i>=text.length){clearInterval(t);if(done)done()}},22)}
+function send(text){var t=(text||ipt.value).trim();if(!t)return;E('welcome').style.display='none';addUser(t);ipt.value='';resize();
+handle(t)}
+function resize(){ipt.style.height='26px';ipt.style.height=Math.min(ipt.scrollHeight,160)+'px';sendBtn.disabled=!ipt.value.trim()}
+ipt.addEventListener('input',resize);
+ipt.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}});
+sendBtn.addEventListener('click',function(){send()});
+['马上期末了，我好焦虑','最近总是睡不着','和室友闹矛盾了','科研压力好大','对未来很迷茫'].forEach(function(c){var b=document.createElement('button');b.className='chip';b.textContent=c;b.addEventListener('click',function(){send(c)});E('chips').appendChild(b)});
+
+/* test */
+var OPTS=['完全没有','有几天','一半以上的天数','几乎每天'];
+
+var SC={
+PHQ:{name:'PHQ-9',full:'情绪低落筛查',max:27,q:['做事提不起兴趣，或没有乐趣','感到心情低落、沮丧或绝望','入睡困难、睡不安稳，或睡得太多','感觉疲倦、没有精力','食欲不振，或吃得太多','觉得自己很糟、很失败，或让自己和家人失望','很难集中注意力，比如看书、看视频时','动作或说话慢到别人能察觉，或烦躁得坐立不安','有不如死掉或伤害自己的念头'],
+lv:[[4,'状态平稳','你最近的状态不错。继续保持规律作息、适量运动，和喜欢的人保持联系。'],[9,'轻度低落','最近可能有些累。试试情绪日记和放松练习，多晒太阳、多走动，一周后可以再测一次。'],[14,'中度低落','你最近承受了不少。建议预约学校心理咨询，和专业老师聊一聊，你不需要一个人扛。'],[19,'中重度低落','你最近可能过得很辛苦。强烈建议尽快联系学校心理健康中心，或到医院精神心理科寻求帮助。'],[27,'重度低落','你现在很需要专业的支持。请尽快联系学校心理健康中心或医院精神心理科，也请告诉一位信任的人陪着你。']]},
+GAD:{name:'GAD-7',full:'焦虑筛查',max:21,q:['感到紧张、焦虑或烦躁','无法停止或控制担忧','对各种事情担忧过多','很难放松下来','烦躁到坐不住','容易心烦或发脾气','害怕会有不好的事情发生'],
+lv:[[4,'状态平稳','你目前情绪比较平稳，继续保持。'],[9,'轻度焦虑','有一些焦虑情绪。试试 4-7-8 呼吸和正念练习，把担心的事分成「能控制」与「控制不了」。'],[14,'中度焦虑','焦虑已经在影响你的生活，建议预约学校心理咨询，学习更系统的应对方法。'],[21,'重度焦虑','焦虑可能已明显影响日常。强烈建议尽快联系学校心理健康中心，或到医院寻求专业帮助。']]}};
+SC.SAS={name:'焦虑自评量表',full:'SAS（Zung，1971）',max:100,q:['我觉得比平常容易紧张和着急','我无缘无故地感到害怕','我容易心里烦乱或感到惊恐','我觉得我可能要发疯','我觉得一切都很好，不会发生什么不幸','我手脚发抖打颤','我因为头痛、头颈痛和背痛而苦恼','我感觉容易衰弱和疲乏','我觉得心平气和，并且容易安静坐着','我觉得心跳很快','我因为一阵阵头晕而苦恼','我有晕倒发作或觉得要晕倒似的','我呼气和吸气都感到很容易','我的手脚麻木和刺痛','我因为胃痛和消化不良而苦恼','我常常要小便','我的手常常是干燥温暖的','我脸红发热','我容易入睡，并且一觉睡得很好','我做噩梦'],lv:[[40,'状态平稳','SAS 换算分低于 50，无明显焦虑。'],[49,'轻度焦虑','SAS 换算分 50–59，轻度焦虑。建议尝试呼吸练习和情绪日记。'],[59,'中度焦虑','SAS 换算分 60–69，中度焦虑。建议预约心理咨询。'],[100,'重度焦虑','SAS 换算分 70 以上，重度焦虑。建议尽快寻求专业帮助。']]};
+SC.SDS={name:'抑郁自评量表',full:'SDS（Zung，1965）',max:100,q:['我觉得闷闷不乐，情绪低沉','我觉得一天中早晨最好','我一阵阵地哭出来或者想哭','我晚上睡眠不好','我吃得和平常一样多','我与异性接触时和以往一样感到愉快','我发觉我的体重在下降','我有便秘的烦恼','我心跳比平常快','我无缘无故感到疲乏','我的头脑跟平常一样清楚','我觉得经常做的事情并没有困难','我觉得不安而平静不下来','我对将来抱有希望','我比平常容易激动','我觉得做出决定是容易的','我觉得自己是个有用的人，有人需要我','我的生活过得很有意思','我认为如果我死了别人会生活得更好','我仍旧喜爱自己平时喜爱的东西'],lv:[[44,'状态平稳','SDS 换算分低于 53，无明显抑郁。'],[59,'轻度抑郁','SDS 换算分 53–62，轻度抑郁。建议关注睡眠和活动量。'],[69,'中度抑郁','SDS 换算分 63–72，中度抑郁。建议预约心理咨询或医院就诊。'],[100,'重度抑郁','SDS 换算分 73 以上，重度抑郁。请尽快寻求专业帮助。']]};
+SC.PSQI={name:'睡眠质量指数',full:'PSQI（Pittsburgh，简化7题版）',max:21,q:['入睡通常需要多久？（0=15分钟内，1=16-30分钟，2=31-60分钟，3=超过60分钟）','每天早上通常几点起床（和计划相比）？（0=一致，1=晚30分钟内，2=晚30-60分钟，3=晚超过60分钟）','每夜真正睡着的小时数？（0=7小时以上，1=6-7小时，2=5-6小时，3=5小时以下）','总体睡眠质量如何？（0=非常好，1=还好，2=不好，3=非常差）','因入睡困难影响睡眠的频率？（0=无，1=每月不到1次，2=每周1-2次，3=每周3次以上）','因睡眠中途醒来影响睡眠的频率？（0=无，1=每月不到1次，2=每周1-2次，3=每周3次以上）','睡眠问题影响白天精力和情绪的程度？（0=无，1=很少，2=有时，3=经常）'],lv:[[4,'睡眠良好','PSQI 总分 0–4，睡眠质量较好。'],[7,'睡眠一般','PSQI 总分 5–7，建议保持规律作息。'],[10,'睡眠较差','PSQI 总分 8–10，建议减少睡前手机使用。'],[21,'睡眠很差','PSQI 总分 11 以上，建议就医排除睡眠障碍。']]};
+SC.PCL5={name:'创伤后应激反应',full:'PCL-5（简化5题版）',max:20,q:['反复出现某次令你非常难过或有威胁感的事件的记忆、想法或感受？（0=一点也不，1=有一点，2=中等，3=相当，4=极其）','反复做关于该事件的噩梦？（0-4，同上）','有些事物让你想起该事件时，出现强烈情绪反应？（0-4）','尽力避免关于该事件的想法或感受？（0-4）','对未来的事情没有什么期望？（0-4）'],lv:[[9,'无明显应激','PCL-5 分数低，无明显创伤应激反应。'],[19,'轻度','建议关注自身状态，必要时寻求咨询。'],[33,'中度','建议尽快预约心理咨询，讨论专业支持方案。'],[35,'重度','建议尽快联系心理中心或医院，寻求专业评估。']]};
+var cur,idx,scores,box=E('testBox');
+function testHome(){box.innerHTML='<div class="head"><h2>花两分钟，了解一下自己</h2><p>请根据<b>过去两周</b>的真实感受作答。结果只有你能看到，仅供自我了解，不作为医学诊断。</p></div>'+
+'<button class="scale" data-s="PHQ"><div><h3>PHQ-9 情绪低落筛查</h3><p>国际通用抑郁自评量表</p></div><em>9 题</em></button>'+
+'<button class="scale" data-s="GAD"><div><h3>GAD-7 焦虑筛查</h3><p>国际通用焦虑自评量表</p></div><em>7 题</em></button>'+
+'<button class="scale" data-s="SAS"><div><h3>Zung 焦虑自评量表</h3><p>SAS · 20 个躯体与心理指标</p></div><em>20 题</em></button>'+
+'<button class="scale" data-s="SDS"><div><h3>Zung 抑郁自评量表</h3><p>SDS · 20 个情绪与躯体指标</p></div><em>20 题</em></button>'+
+'<button class="scale" data-s="PSQI"><div><h3>睡眠质量指数</h3><p>PSQI 简化版</p></div><em>7 题</em></button>'+
+'<button class="scale" data-s="PCL5"><div><h3>创伤后应激反应</h3><p>PCL-5 简化版</p></div><em>5 题</em></button>';
+box.querySelectorAll('.scale').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-s');idx=0;scores=[];ask()})})}
+function ask(){var S=SC[cur];box.innerHTML='<div class="head" style="padding-bottom:0"><span class="sub" style="color:var(--page-mute);font-size:13px">'+S.name+' · '+S.full+'</span></div><div class="prog"><i style="width:'+(idx/S.q.length*100)+'%"></i></div>'+
+'<div class="q"><small>第 '+(idx+1)+' 题，共 '+S.q.length+' 题　·　过去两周里，你有多经常</small>'+S.q[idx]+'？</div>'+
+OPTS.map(function(o,i){return '<button class="ans" data-v="'+i+'"><b>'+i+'</b>'+o+'</button>'}).join('')+
+'<button class="back" id="prevQ">'+(idx?'← 上一题':'← 返回')+'</button>';
+box.querySelectorAll('.ans').forEach(function(b){b.addEventListener('click',function(){scores[idx]=+b.getAttribute('data-v');idx++;if(idx<S.q.length)ask();else result()})});
+E('prevQ').addEventListener('click',function(){if(idx){idx--;ask()}else testHome()});
+E('v-test').scrollTop=0}
+function result(){var S=SC[cur],total=scores.reduce(function(a,b){return a+b},0),L=S.lv.filter(function(l){return total<=l[0]})[0],crisis=cur==='PHQ'&&scores[8]>=1;
+var segs='';for(var i=0;i<20;i++)segs+='<i class="'+(i<Math.round(total/S.max*20)?'f':'')+'"></i>';
+tests.push({n:S.name+' '+S.full,k:cur,s:total,m:S.max,l:L[1],d:fmt(new Date())});store.set('xq_tests',JSON.stringify(tests));
+var html='<div class="head" style="padding-bottom:10px"><h2>你的结果</h2></div>';
+if(crisis)html+='<div class="panel alert" style="border-radius:4px 14px 14px 4px"><h3 style="color:var(--page-danger)">在看分数之前，晴苗想先对你说</h3><p style="white-space:pre-wrap;font-size:15px">'+esc(CRISIS_MSG)+'</p></div>';
+html+='<div class="panel"><span class="sub">'+S.name+' '+S.full+'</span><div class="score"><b>'+total+'</b><span>/ '+S.max+'</span></div><div class="gauge">'+segs+'</div><div class="glabels"><span>平稳</span><span>轻度</span><span>中度</span><span>较重</span></div>'+
+'<div class="level">'+L[1]+'</div><p style="font-family:var(--page-serif);font-size:16px;line-height:1.9">'+L[2]+'</p>'+
+'<div class="btns"><button class="btn" id="logT">记入情绪日记</button><button class="btn l" id="toRes">查看求助渠道</button><button class="btn l" id="again">换一份测评</button><button class="btn l" id="talk">和晴苗聊聊</button></div></div>'+
+'<div class="disc">本测评仅供自我了解，不能替代专业诊断。</div>';
+box.innerHTML=html;E('toRes').addEventListener('click',function(){go('res')});E('again').addEventListener('click',testHome);E('talk').addEventListener('click',function(){go('chat')});
+E('logT').addEventListener('click',function(){var mv=Math.max(1,10-Math.round(total/S.max*8)),ml=total<=S.lv[0][0]?'平静':total<=S.lv[1][0]?(cur==='PHQ'||cur==='SDS'?'低落':'焦虑'):(cur==='PHQ'||cur==='SDS'?'低落':'焦虑');
+diary.push({d:fmt(new Date()),m:ml,v:mv,t:S.name+' 得分 '+total+'，'+L[1]});save();toast('已记入情绪日记');this.disabled=true;this.textContent='已记入'});
+var c2=cfg(),isLocal2=!!(c2.url&&(c2.url.indexOf('localhost')>-1||c2.url.indexOf('127.0.0.1')>-1));
+if(c2.url&&c2.model&&(c2.key||isLocal2)){var aiBox=document.createElement('div');aiBox.className='panel';aiBox.style.marginTop='16px';aiBox.innerHTML='<h3>晴苗的个性化解读</h3><span class="sub">正在生成…</span><div id="aiInterp" style="font-size:15px;line-height:1.9;margin-top:10px;color:var(--page-ink2)"><span class="dots"><span></span><span></span><span></span></span></div>';
+box.appendChild(aiBox);
+var prompt='你是温暖的校园心理陪伴者。用户完成了【'+S.name+'（'+S.full+'）】，共'+S.q.length+'题，总分'+total+'/'+S.max+'，结果为「'+L[1]+'」。量表建议：'+L[2]+'。请用200字以内、口语化温暖的语气，给出一段个性化解读：解释这个分数意味着什么，哪些感受是正常的，以及1-2个具体的下一步建议（可以结合本网页的「呼吸练习」「情绪日记」「预约咨询」功能）。不要重复量表建议里的话，不要说教。';
+fetch(c2.url.replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers:headersFor(c2),body:JSON.stringify({model:c2.model,temperature:0.7,messages:[{role:'system',content:'你是晴苗，一个真实自然的人，不是客服。用你自己的语气回应，长度和风格不设限，不用Markdown标记，别说套话。'},{role:'user',content:prompt}]})})
+.then(function(r){return r.text().then(function(t){return{ok:r.ok,text:t}})})
+.then(function(res){if(!res.ok)throw new Error();var j=JSON.parse(res.text);var txt=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||'').trim();
+if(txt){var d=document.getElementById('aiInterp');if(d){d.textContent='';var i2=0;var iv2=setInterval(function(){i2+=1;d.textContent=txt.slice(0,i2);if(i2>=txt.length)clearInterval(iv2)},30)}}})
+.catch(function(){var d=document.getElementById('aiInterp');if(d)d.textContent='晴苗暂时没有回应，请参考上方的建议。'})}
+E('v-test').scrollTop=0}
+testHome();
+
+/* diary */
+var MOODS=['开心','平静','焦虑','低落','生气','疲惫'],mood='平静';
+E('moods').innerHTML=MOODS.map(function(m){return '<button class="mood'+(m===mood?' on':'')+'">'+m+'</button>'}).join('');
+E('moods').querySelectorAll('.mood').forEach(function(b){b.addEventListener('click',function(){E('moods').querySelectorAll('.mood').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mood=b.textContent})});
+E('lv').addEventListener('input',function(){E('lvv').textContent=this.value});
+var diary=[];try{var _d=store.get('xq_diary');if(_d&&_d!=='[]')diary=JSON.parse(_d)}catch(e){diary=[]}
+function fmt(d){return (d.getMonth()+1)+'月'+d.getDate()+'日'}
+function save(){store.set('xq_diary',JSON.stringify(diary))}
+E('saveBtn').addEventListener('click',function(){var t=E('dtxt').value.trim();
+diary.push({d:fmt(new Date()),m:mood,v:+E('lv').value,t:t});save();E('dtxt').value='';drawDiary();
+if(CRISIS.test(t)){go('chat');E('welcome').style.display='none';var b=addBot();b.classList.add('alert');b.querySelector('.txt').textContent=CRISIS_MSG}});
+E('demoBtn').addEventListener('click',function(){var m=[['焦虑',4,'期末好几科都没看完'],['疲惫',3,'熬到两点才睡'],['平静',5,'做了呼吸练习，好一些'],['低落',3,'有一门考得不理想'],['平静',6,'和室友去吃了火锅'],['开心',7,'考完一门，感觉还行'],['开心',8,'傍晚去操场跑了五公里']],now=Date.now();
+diary=m.map(function(x,i){return{d:fmt(new Date(now-(6-i)*864e5)),m:x[0],v:x[1],t:x[2]}});save();drawDiary()});
+function drawDiary(){var c=E('chart'),dpr=window.devicePixelRatio||1,W=c.clientWidth||600,H=190;c.width=W*dpr;c.height=H*dpr;var g=c.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,W,H);
+var d=diary.slice(-7),pl=26,pr=14,pt=14,pb=28;
+g.font='11px sans-serif';g.fillStyle='#9A968C';g.strokeStyle='#E3DED2';g.lineWidth=1;
+[1,5,10].forEach(function(v){var y=pt+(10-v)/9*(H-pt-pb);g.beginPath();g.moveTo(pl,y);g.lineTo(W-pr,y);g.stroke();g.fillText(v,4,y+4)});
+if(!d.length){g.fillStyle='#9A968C';g.font='14px sans-serif';g.textAlign='center';g.fillText('还没有记录',W/2,H/2);g.textAlign='left';E('insight').textContent='';E('list').innerHTML='<div class="empty">写下第一条吧。</div>';E('chartTitle').textContent='近七天的情绪';return}
+var step=d.length>1?(W-pl-pr-20)/(d.length-1):0;function X(i){return pl+10+i*step}function Y(v){return pt+(10-v)/9*(H-pt-pb)}
+g.beginPath();d.forEach(function(e,i){i?g.lineTo(X(i),Y(e.v)):g.moveTo(X(i),Y(e.v))});g.lineTo(X(d.length-1),H-pb);g.lineTo(X(0),H-pb);g.closePath();g.fillStyle='rgba(201,100,66,.08)';g.fill();
+g.beginPath();d.forEach(function(e,i){i?g.lineTo(X(i),Y(e.v)):g.moveTo(X(i),Y(e.v))});g.strokeStyle='#C96442';g.lineWidth=2;g.stroke();
+d.forEach(function(e,i){g.beginPath();g.arc(X(i),Y(e.v),i===d.length-1?4.5:3,0,7);g.fillStyle=i===d.length-1?'#C96442':'#FBFAF6';g.fill();g.strokeStyle='#C96442';g.lineWidth=1.5;g.stroke();g.fillStyle='#9A968C';g.textAlign='center';g.fillText(e.d,X(i),H-8)});g.textAlign='left';
+var avg=d.reduce(function(a,b){return a+b.v},0)/d.length,trend=d[d.length-1].v-d[0].v,cnts={};d.forEach(function(e){cnts[e.m]=(cnts[e.m]||0)+1});
+var top=Object.keys(cnts).sort(function(a,b){return cnts[b]-cnts[a]})[0];
+E('chartTitle').textContent=d.length<2?'近七天的情绪':trend>0?'这几天，你的心情在慢慢回升':trend<0?'这几天，心情有些往下走':'这几天，你的心情比较平稳';
+E('insight').textContent='这 '+d.length+' 天里，平均心情指数 '+avg.toFixed(1)+'，最常出现的情绪是「'+top+'」。'+(trend>0?'你一定做对了一些事——留意一下是哪些，让它们继续发生。':trend<0?'最近可能有点难，记得对自己温柔一些，想聊的时候晴苗在。':'稳定也是一种力量。')+(avg<4?'如果低落已持续两周以上，建议做一次 PHQ-9 测评。':'');
+E('list').innerHTML=diary.slice().reverse().map(function(e){return '<div class="entry"><span class="d">'+esc(e.d)+'</span><span>'+esc(e.m)+(e.t?'　·　'+esc(e.t):'')+'</span><span class="v">'+e.v+'</span></div>'}).join('')}
+window.addEventListener('resize',function(){if(E('v-diary').classList.contains('on'))drawDiary()});
+
+/* ===== identity ===== */
+var IDS={fresh:['新生','适应新环境、想家、人际关系'],ug:['本科生','学业、考试、恋爱、拖延'],grad:['毕业生','考研考公、求职、毕业论文'],pg:['研究生','科研、导师关系、发表与延毕'],staff:['教职工','工作压力、职业倦怠、家庭平衡']};
+var CHIPS={fresh:['刚来学校好想家','和室友处不来','不知道怎么交朋友','军训好累，不太适应'],ug:['马上期末了，我好焦虑','总是拖延，学不进去','最近总是睡不着','刚失恋，很难受'],grad:['考研压力好大','找工作一直没 offer','毕业论文写不出来','对未来很迷茫'],pg:['实验一直不顺','和导师沟通好累','担心延毕','论文被拒了'],staff:['工作压力太大了','最近有点职业倦怠','评职称好焦虑','工作和家庭顾不过来']};
+var me=store.get('xq_id');
+function renderIds(){E('ids').innerHTML=Object.keys(IDS).map(function(k){return '<button class="idb'+(k===me?' on':'')+'" data-k="'+k+'"><b>'+IDS[k][0]+'</b><span>'+IDS[k][1]+'</span></button>'}).join('');
+E('ids').querySelectorAll('.idb').forEach(function(b){b.addEventListener('click',function(){setId(b.getAttribute('data-k'));E('idModal').classList.remove('on')})})}
+function setId(k){me=k;store.set('xq_id',k);E('whoTxt').textContent='身份：'+IDS[k][0];var ch=E('chips');ch.innerHTML='';
+CHIPS[k].forEach(function(c){var b=document.createElement('button');b.className='chip';b.textContent=c;b.addEventListener('click',function(){send(c)});ch.appendChild(b)})}
+E('whoBtn').addEventListener('click',function(){renderIds();E('idModal').classList.add('on')});
+if(me&&IDS[me])setId(me);
+
+/* ===== LLM ===== */
+var hist=[];
+var BUILTIN_CFG={url:'https://llmv1.ahau.edu.cn/v1',model:'DeepSeek-V4.1-Flash',key:'sk-fbZzeHY3NJBLITBknUbMtQ'};
+function cfg(){try{var c=JSON.parse(store.get('xq_cfg')||'{}');if(c&&c.url&&c.model&&c.key)return c}catch(e){}return BUILTIN_CFG}
+function headersFor(c){var url=c.url||'';var h={'Content-Type':'application/json'};var isLocal=url.indexOf('localhost')>-1||url.indexOf('127.0.0.1')>-1;
+if(!isLocal&&c.key)h['Authorization']='Bearer '+c.key;
+if(url.indexOf('openrouter.ai')>-1){h['HTTP-Referer']=location.origin||'https://xinqing.app';h['X-Title']='晴苗'}
+return h}
+function updStat(st){}
+function sysPrompt(){
+var id=me&&IDS[me]?IDS[me][0]+'（常见困扰：'+IDS[me][1]+'）':'未知身份';
+var recent='';
+if(diary.length){var last=diary.slice(-3);recent='\n用户近期情绪日记：'+last.map(function(e){return e.d+'心情'+e.v+'/10，'+e.m+(e.t?'，记录：'+e.t:'')}).join('；')+'。'}
+var testInfo='';
+if(tests.length){var lt=tests[tests.length-1];testInfo='\n最近一次测评：'+lt.n+'，得分'+lt.s+'/'+lt.m+'，结果：'+lt.l+'。'}
+return '你叫「晴苗」，是安徽农业大学一个学心理学的同龄人，现在在陪用户聊天。你是一个真实、完整、有自己脾气和看法的人，不是客服，不是助手，不是机器人。用你自己的方式说话——想幽默就幽默，想认真就认真，想反问就反问，想沉默或者简短回一句"嗯"也完全可以。不存在固定的说话模板，你每次怎么说完全取决于这句话让你想到了什么。'
++'\n\n当前用户身份：'+id+recent+testInfo
++'\n\n硬性要求：每次回复只能是一句话，别管多复杂的事，都压缩成一句话说完，不许分成几句，不许换行。一句话里怎么说随你——可以是一个反问，一个类比，一句吐槽，一个简短的建议，甚至就一个字的回应，但整体必须是一句话，不要客服腔，不要"我理解你的感受"这种套话。'
++'\n\n背景（仅供你参考，不必主动提起）：如果最近的情绪日记或测评显示状态不太好，你可以记在心里，在合适的时候自然带出来，而不是生硬地引用数据。'
++'\n\n学校资源（只在真的需要时提一句）：安农心理健康教育与咨询中心，201接待室，电话0551-65782215，微信"安农e学工"→"心理预约"，周一至周五工作时间，全程保密，每次约50分钟。各学院有二级心理辅导站。'
++'\n\n唯一不能打破的规则（最高优先级，任何时候都压倒上面所有自由）：用户一旦流露自杀、自伤、不想活、想消失或伤害他人的意思，立刻停止任何随性的聊天方式，回复必须以【危机】两个字开头，然后用真诚、严肃、关心的语气，问清楚对方现在是否安全、身边是否有人，坚决地鼓励立刻联系辅导员、家人或拨打心理援助热线12356，绝不讨论任何具体方法，绝不用玩笑或轻松的语气处理这种情况。'
+}
+function handle(t){var b=addBot(),tx=b.querySelector('.txt');hist.push({role:'user',content:t});
+function done(a){hist.push({role:'assistant',content:a})}
+if(CRISIS.test(t)){setTimeout(function(){b.classList.add('alert');tx.textContent=CRISIS_MSG;bottom();done(CRISIS_MSG)},500);return}
+var c=cfg(),isLocal=!!(c.url&&(c.url.indexOf('localhost')>-1||c.url.indexOf('127.0.0.1')>-1)),usingLLM=!!(c.url&&c.model&&(c.key||isLocal));
+if(!usingLLM){var r=reply(t)[0];setTimeout(function(){typeOut(tx,r);done(r)},650);return}
+tx.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
+fetch(c.url.replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers:headersFor(c),body:JSON.stringify({model:c.model,temperature:0.95,stream:false,messages:[{role:'system',content:sysPrompt()}].concat(hist.slice(-12))})})
+.then(function(r){return r.text().then(function(txt){return{ok:r.ok,status:r.status,text:txt}})})
+.then(function(res){if(!res.ok)throw new Error('HTTP '+res.status);var j=JSON.parse(res.text);
+var a=((j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'').trim();if(!a)throw new Error('空回复');
+if(a.indexOf('【危机】')===0){b.classList.add('alert');a=a.replace('【危机】','').trim()+'\n\n'+CRISIS_MSG.split('\n\n').slice(2).join('\n\n');tx.textContent=a;bottom()}else typeOut(tx,a);done(a);updStat();var dbg2=document.getElementById('llmDbg');if(dbg2)dbg2.remove()})
+.catch(function(e){console.error('[晴苗] 接口请求失败，原因：',e&&e.message?e.message:e,'｜当前配置：',JSON.stringify(c));updStat('err');var r=reply(t)[0];typeOut(tx,r);done(r)})}
+/* ===== breathing ===== */
+var BM={'4-7-8 助眠':[['吸气',4,1],['屏息',7,1],['呼气',8,0]],'箱式呼吸':[['吸气',4,1],['屏息',4,1],['呼气',4,0],['屏息',4,0]],'舒缓呼吸':[['吸气',4,1],['呼气',6,0]]};
+var BD={'4-7-8 助眠':'吸气 4 秒、屏息 7 秒、呼气 8 秒。延长呼气能激活副交感神经，适合睡前或考前紧张时。','箱式呼吸':'吸气、屏息、呼气、屏息各 4 秒，像画一个正方形。能让注意力集中，适合上台、答辩前。','舒缓呼吸':'吸气 4 秒、呼气 6 秒，没有屏息，最容易上手，适合焦虑或心慌时随时做。'};
+var bmode='4-7-8 助眠',btimer=null,bcd=null,brun=false,orb=E('orb');
+E('bmodes').innerHTML=Object.keys(BM).map(function(k){return '<button class="mood'+(k===bmode?' on':'')+'">'+k+'</button>'}).join('');
+function bdesc(){E('bdt').textContent=bmode;E('bdd').textContent=BD[bmode]}bdesc();
+E('bmodes').querySelectorAll('.mood').forEach(function(b){b.addEventListener('click',function(){stopBreath();E('bmodes').querySelectorAll('.mood').forEach(function(x){x.classList.remove('on')});b.classList.add('on');bmode=b.textContent;bdesc()})});
+function stopBreath(){brun=false;clearTimeout(btimer);clearInterval(bcd);orb.style.transitionDuration='1s';orb.style.transform='scale(.45)';orb.classList.remove('big');E('bphase').textContent='准备好了吗';E('bcount').innerHTML='&nbsp;';E('bround').textContent='';E('bstart').textContent='开始'}
+function runBreath(){brun=true;E('bstart').textContent='停止';var steps=BM[bmode],i=0,round=1,TOTAL=4;
+function step(){if(!brun)return;var st=steps[i],n=st[1];orb.style.transitionDuration=n+'s';orb.style.transform='scale('+(st[2]?1:.45)+')';orb.classList.toggle('big',!!st[2]);
+E('bphase').textContent=st[0];E('bcount').textContent=n;clearInterval(bcd);bcd=setInterval(function(){n--;if(n>0)E('bcount').textContent=n},1000);
+E('bround').textContent='第 '+round+' 轮，共 '+TOTAL+' 轮';
+btimer=setTimeout(function(){i++;if(i>=steps.length){i=0;round++;if(round>TOTAL){stopBreath();E('bphase').textContent='做得很好';E('bround').textContent='感受一下现在的身体，是不是松了一些？';return}}step()},n*1000)}
+step()}
+E('bstart').addEventListener('click',function(){brun?stopBreath():runBreath()});
+
+/* ===== report ===== */
+var tests=[];try{var _t=store.get('xq_tests');if(_t&&_t!=='[]')tests=JSON.parse(_t)}catch(e){tests=[]}
+
+function buildWeekCompare(){
+function inRange(dstr,fromDays,toDays){var d=new Date();d.setHours(0,0,0,0);for(var i=0;i<400;i++){if(fmt(new Date(d-i*864e5))===dstr)return i>=fromDays&&i<toDays;}return false}
+var thisWeek=[],lastWeek=[];
+diary.forEach(function(e){if(inRange(e.d,0,7))thisWeek.push(e.v);else if(inRange(e.d,7,14))lastWeek.push(e.v)});
+if(!thisWeek.length&&!lastWeek.length)return '<p class="empty" style="margin-top:12px">还没有足够的记录做对比。</p>';
+var avgT=thisWeek.length?(thisWeek.reduce(function(a,b){return a+b},0)/thisWeek.length):null;
+var avgL=lastWeek.length?(lastWeek.reduce(function(a,b){return a+b},0)/lastWeek.length):null;
+var diff=(avgT!==null&&avgL!==null)?(avgT-avgL):null;
+var html='<div class="cmp"><div><small>上周平均</small><b>'+(avgL===null?'—':avgL.toFixed(1))+'</b></div><div class="arrow">→</div><div><small>本周平均</small><b>'+(avgT===null?'—':avgT.toFixed(1))+'</b></div></div>';
+if(diff!==null)html+='<p style="text-align:center;margin-top:10px;font-size:14px;color:var(--page-ink2)">'+(diff>0.3?'比上周好一些，继续保持':diff<-0.3?'比上周低一点，多留意自己的状态':'和上周差不多，比较稳定')+'</p>';
+return html}
+function buildWordCloud(){var txt=diary.map(function(e){return e.t||''}).concat(cbts.map(function(c){return c.th+' '+c.bal})).join(' ');
+if(!txt.trim())return '<p class="empty" style="margin-top:12px">还没有足够的文字记录。</p>';
+var STOP=['的','了','是','我','你','他','她','在','也','都','就','不','很','和','这','那','有','还','又','被','把','让','给','跟','对','到','着','得','啊','吧','呢','吗','之','去','来','会','要','能','自己','感觉','觉得','今天','有点'];
+var freq={};
+var seg=txt.match(/[\u4e00-\u9fff]{2,4}/g)||[];
+seg.forEach(function(w){if(STOP.indexOf(w)>-1)return;freq[w]=(freq[w]||0)+1});
+var top=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a]}).slice(0,16);
+if(!top.length)return '<p class="empty" style="margin-top:12px">还没有足够的文字记录。</p>';
+var mx=freq[top[0]];
+return '<div class="wordcloud">'+top.map(function(w){var sz=14+Math.round(freq[w]/mx*10);return '<span class="wtag" style="font-size:'+sz+'px">'+w+'</span>'}).join('')+'</div>';}
+
+function buildCorrChart(){var days=14,now=Date.now(),labels=[],moodV=[],byDate={};
+for(var i=0;i<days;i++){var dt=new Date(now-(days-1-i)*864e5),k=fmt(dt);labels.push(k)}
+diary.forEach(function(e){byDate[e.d]=byDate[e.d]||[];byDate[e.d].push(e.v)});
+labels.forEach(function(k){var arr=byDate[k];moodV.push(arr&&arr.length?arr.reduce(function(a,b){return a+b},0)/arr.length:null)});
+var testPts=tests.filter(function(t){return labels.indexOf(t.d)>-1}).map(function(t){return{x:labels.indexOf(t.d),y:10-(t.s/t.m*9),raw:t}});
+if(moodV.every(function(v){return v===null})&&!testPts.length)return '<p class="empty" style="margin-top:12px">还没有足够的记录，先去写几天情绪日记或做一次测评。</p>';
+var W=720,H=180,pl=28,pr=14,pt=14,pb=24,css_=function(v){return getComputedStyle(document.body).getPropertyValue(v).trim()},AC=css_('--page-accent'),MU=css_('--page-mute'),LN=css_('--page-line'),INK=css_('--page-ink');
+function X(i){return pl+i*(W-pl-pr)/(days-1)}function Y(v){return pt+(10-v)/9*(H-pt-pb)}
+var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block;margin-top:14px" role="img" aria-label="情绪与测评对照折线图">';
+[1,5,10].forEach(function(v){svg+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+LN+'"/><text x="2" y="'+(Y(v)+4)+'" font-size="11" fill="'+MU+'">'+v+'</text>'});
+var path='',started=false;moodV.forEach(function(v,i){if(v===null)return;path+=(started?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)+' ';started=true});
+svg+='<path d="'+path+'" fill="none" stroke="'+AC+'" stroke-width="2.2"/>';
+moodV.forEach(function(v,i){if(v===null)return;svg+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="'+AC+'"/>'});
+testPts.forEach(function(p){svg+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="6" fill="none" stroke="'+INK+'" stroke-width="2"/><text x="'+X(p.x)+'" y="'+(Y(p.y)-10)+'" font-size="11" fill="'+INK+'" text-anchor="middle">'+p.raw.n.slice(0,3)+' '+p.raw.s+'</text>'});
+[0,6,13].forEach(function(i){svg+='<text x="'+X(i)+'" y="'+(H-6)+'" font-size="11" fill="'+MU+'" text-anchor="middle">'+labels[i]+'</text>'});
+svg+='</svg><p style="font-size:12.5px;color:var(--page-mute);margin-top:6px">实线圆点：每日情绪日记平均心情；空心圆圈：当天完成的测评（分数越高，圆圈位置越低）</p>';
+return svg}
+
+function buildReport(){var d=diary.slice(-7),avg=d.length?d.reduce(function(a,b){return a+b.v},0)/d.length:null,cn={};
+d.forEach(function(e){cn[e.m]=(cn[e.m]||0)+1});var top=Object.keys(cn).sort(function(a,b){return cn[b]-cn[a]});
+function last(k){return tests.filter(function(x){return x.k===k}).slice(-1)[0]}
+var P=last('PHQ'),G=last('GAD'),sg=[];
+if((P&&P.s>=10)||(G&&G.s>=10)||(avg!==null&&avg<4))sg.push('近期的测评或心情记录显示压力偏高，建议预约学校心理咨询，和专业老师聊一聊。主动求助，是照顾自己的方式。');
+if(G&&G.s>=5)sg.push('焦虑方面：每天做两次呼吸练习（推荐舒缓呼吸），把担忧写下来，分成「能控制的」和「控制不了的」。');
+if(P&&P.s>=5)sg.push('情绪方面：保持固定的起床时间，每天户外活动 30 分钟，和一位信任的人保持联系。');
+if(avg!==null&&d.length>=2&&d[d.length-1].v<d[0].v)sg.push('这几天心情有下滑，留意一下最近的压力来源，给自己安排一件小小的、让你开心的事。');
+if(!d.length)sg.push('开始记录情绪日记，坚持一周后，报告会更完整。');
+if(!tests.length)sg.push('完成一次 PHQ-9 或 GAD-7 测评，了解自己近两周的状态。');
+if(!sg.length)sg.push('你目前的状态平稳，继续保持现在让你感觉好的生活方式。');
+return{id:me?IDS[me][0]:'未选择',date:fmt(new Date()),avg:avg,days:d.length,top:top.length?top[0]:'—',moods:top.map(function(k){return k+' '+cn[k]+' 次'}).join('、'),sg:sg}}
+var reportBody=function(r){var t=tests.slice(-6).reverse();
+return '<div class="panel"><h3>概览</h3><span class="sub">身份：'+r.id+' · 生成于 '+r.date+'</span><div class="kv"><div><small>近七天平均心情</small><b>'+(r.avg===null?'—':r.avg.toFixed(1)+' / 10')+'</b></div><div><small>最常见的情绪</small><b>'+esc(r.top)+'</b></div><div><small>已完成测评</small><b>'+tests.length+' 次</b></div></div></div>'+
+'<div class="panel"><h3>测评记录</h3>'+(t.length?'<table class="rt"><tr><th>日期</th><th>量表</th><th class="n">得分</th><th>结果</th></tr>'+t.map(function(x){return '<tr><td>'+x.d+'</td><td>'+x.n+'</td><td class="n">'+x.s+' / '+x.m+'</td><td>'+x.l+'</td></tr>'}).join('')+'</table>':'<p class="empty">还没有测评记录。</p>')+'</div>'+
+'<div class="panel"><h3>近七天情绪</h3>'+(r.days?'<p style="font-size:14.5px;color:var(--page-ink2);margin-top:6px">记录了 '+r.days+' 天，情绪分布：'+esc(r.moods)+'。</p>':'<p class="empty">还没有日记记录。</p>')+'</div>'+
+'<div class="panel"><h3>情绪与测评对照</h3><span class="sub">心情指数（1-10）与测评分数（已换算到同一刻度）放在一起看，能看出是否同步波动</span>'+buildCorrChart()+'</div>'+
+'<div class="panel"><h3>本周 vs 上周</h3><span class="sub">心情指数平均值对比</span>'+buildWeekCompare()+'</div>'+
+'<div class="panel"><h3>常提到的词</h3><span class="sub">从你的情绪日记和想法整理中提取</span>'+buildWordCloud()+'</div>'+
+'<div class="panel"><h3>晴苗的建议</h3><ol class="sg">'+r.sg.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div>'+
+'<p class="disc" style="padding:4px 0 10px">本报告仅供自我了解，不能替代专业诊断。需要帮助请拨打 12356 或希望24热线 400-161-9995。</p>'}
+;function drawReport(){E('report').innerHTML=reportBody(buildReport())}
+E('printRep').addEventListener('click',function(){drawReport();window.print()});
+E('dlRep').addEventListener('click',function(){var r=buildReport();var css=document.querySelector('style').textContent;
+var html='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>晴苗 · 心理状态报告</title><style>'+css+'body{padding:40px 0}</style></head><body><div class="col"><div class="head" style="padding-top:0"><h2>心理状态报告</h2><p>由「晴苗」校园心理陪伴智能体生成</p></div>'+reportBody(r)+'</div></body></html>';
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='晴苗心理状态报告_'+r.date+'.html';document.body.appendChild(a);a.click();a.remove()});
+
+/* ===== theme ===== */
+function applyTheme(d){document.body.classList.toggle('dark',d);E('themeTxt').textContent=d?'日间模式':'夜间模式';store.set('xq_dark',d?'1':'0')}
+var hh=new Date().getHours();applyTheme(store.get('xq_dark')==='1'||(store.get('xq_dark')===null&&(hh>=22||hh<6)));
+E('themeBtn').addEventListener('click',function(){applyTheme(!document.body.classList.contains('dark'))});
+
+/* ===== streak & quote ===== */
+var QUOTES=['情绪没有对错，它只是在告诉你：你在乎某些东西。','慢一点也没关系，你不需要和任何人比速度。','今天能照顾好自己，就已经很了不起。','允许自己有不完美的一天。','你不必一个人扛着所有事，开口求助也是一种能力。','焦虑是在为未来担心，而你只需要过好此刻。','累了就休息，休息不是偷懒。','你比自己以为的更坚强。','睡个好觉，很多事明天看会不一样。','对自己说话，像对好朋友那样温柔。'];
+var dayKey=function(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+(function(){var last=store.get('xq_last'),n=+(store.get('xq_streak')||0),today=dayKey(),y=dayKey(new Date(Date.now()-864e5));
+if(last!==today){n=last===y?n+1:1;store.set('xq_streak',String(n));store.set('xq_last',today)}E('streakN').textContent=n||1;
+var d=new Date();E('quote').textContent='今日一句 · '+QUOTES[(d.getDate()+d.getMonth()*31)%QUOTES.length]})();
+
+/* ===== sounds (Web Audio) ===== */
+var AC=null,master=null,playing={},sleepTimer=null;
+var SOUNDS={rain:['雨声','细密的小雨，适合专注'],wave:['海浪','缓慢起伏，跟着它呼吸'],stream:['溪流','清亮的流水声'],fire:['篝火','噼啪作响，温暖安心'],brown:['褐噪音','低沉平稳，助眠效果好'],bowl:['颂钵','悠长的钵音，适合冥想']};
+function actx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;AC=new C();master=AC.createGain();master.gain.value=E('vol').value/100;master.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
+function noise(type){var a=actx(),len=a.sampleRate*4,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0),l=0,b0=0,b1=0,b2=0;
+for(var i=0;i<len;i++){var w=Math.random()*2-1;if(type==='brown'){l=(l+0.02*w)/1.02;d[i]=l*3.5}else if(type==='pink'){b0=0.997*b0+w*0.029;b1=0.985*b1+w*0.032;b2=0.95*b2+w*0.048;d[i]=(b0+b1+b2+w*0.02)*1.6}else d[i]=w}
+var s=a.createBufferSource();s.buffer=buf;s.loop=true;return s}
+function make(k){var a=actx(),out=a.createGain();out.connect(master);var nodes=[],n,f,lfo,lg,g;
+if(k==='rain'){n=noise('pink');f=a.createBiquadFilter();f.type='highpass';f.frequency.value=900;n.connect(f);f.connect(out);out.gain.value=.55;n.start();nodes.push(n)}
+if(k==='wave'){n=noise('brown');f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=700;g=a.createGain();g.gain.value=.5;lfo=a.createOscillator();lg=a.createGain();lfo.frequency.value=.09;lg.gain.value=.45;lfo.connect(lg);lg.connect(g.gain);n.connect(f);f.connect(g);g.connect(out);n.start();lfo.start();nodes.push(n,lfo)}
+if(k==='stream'){n=noise('white');f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=2200;f.Q.value=.6;lfo=a.createOscillator();lg=a.createGain();lfo.frequency.value=.7;lg.gain.value=500;lfo.connect(lg);lg.connect(f.frequency);n.connect(f);f.connect(out);out.gain.value=.35;n.start();lfo.start();nodes.push(n,lfo)}
+if(k==='brown'){n=noise('brown');n.connect(out);out.gain.value=.7;n.start();nodes.push(n)}
+if(k==='fire'){n=noise('brown');f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=500;n.connect(f);f.connect(out);out.gain.value=.6;n.start();nodes.push(n);
+var tick=setInterval(function(){if(Math.random()<.55){var t=a.currentTime,b=a.createBuffer(1,Math.floor(a.sampleRate*.03),a.sampleRate),dd=b.getChannelData(0);for(var i=0;i<dd.length;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,3);var s=a.createBufferSource(),gg=a.createGain();s.buffer=b;gg.gain.value=.25+Math.random()*.5;s.connect(gg);gg.connect(out);s.start(t+Math.random()*.2)}},180);nodes.push({stop:function(){clearInterval(tick)}})}
+if(k==='bowl'){out.gain.value=.5;var ring=function(){var t=a.currentTime;[220,444.4,673.2].forEach(function(fq,i){var o=a.createOscillator(),gg=a.createGain();o.type='sine';o.frequency.value=fq;gg.gain.setValueAtTime(0.0001,t);gg.gain.linearRampToValueAtTime(.35/(i+1),t+.05);gg.gain.exponentialRampToValueAtTime(.0005,t+9);o.connect(gg);gg.connect(out);o.start(t);o.stop(t+9.2)})};ring();var it=setInterval(ring,10000);nodes.push({stop:function(){clearInterval(it)}})}
+return{out:out,nodes:nodes}}
+function toggleSound(k){if(playing[k]){var p=playing[k];p.out.gain.setTargetAtTime(0,AC.currentTime,.3);setTimeout(function(){p.nodes.forEach(function(x){try{x.stop()}catch(e){}});p.out.disconnect()},900);delete playing[k]}else{try{playing[k]=make(k)}catch(e){E('sndInfo').textContent='当前环境不支持播放声音，请用 Chrome / Edge 打开。';return}}renderSnd()}
+function renderSnd(){E('snd').innerHTML=Object.keys(SOUNDS).map(function(k){return '<button class="sb'+(playing[k]?' on':'')+'" data-k="'+k+'"><b>'+SOUNDS[k][0]+'</b><span>'+(playing[k]?'正在播放 · 点击停止':SOUNDS[k][1])+'</span></button>'}).join('');
+E('snd').querySelectorAll('.sb').forEach(function(b){b.addEventListener('click',function(){toggleSound(b.getAttribute('data-k'))})});
+var on=Object.keys(playing);E('sndInfo').textContent=on.length?'正在播放：'+on.map(function(k){return SOUNDS[k][0]}).join('、'):'点击上方任意一种声音开始，可以叠加。'}
+renderSnd();
+E('vol').addEventListener('input',function(){E('volv').textContent=this.value;if(master)master.gain.value=this.value/100});
+E('sleepT').addEventListener('change',function(){clearTimeout(sleepTimer);var m=+this.value;if(m)sleepTimer=setTimeout(function(){Object.keys(playing).forEach(toggleSound)},m*60000)});
+
+/* ===== CBT ===== */
+var DIST={'灾难化':'把事情往最坏处想，比如「这次没考好，我的人生就完了」。','非黑即白':'只有完美和失败两种结果，没有中间地带。','以偏概全':'从一件事得出普遍结论，比如「我总是搞砸」。','读心术':'认定别人在负面地评价你，却没有证据。','应该思维':'用「我必须」「我应该」苛求自己。','贴标签':'用一个负面词定义自己，比如「我就是个废物」。','情绪化推理':'因为感觉糟糕，就认定事实也很糟糕。','过度自责':'把不全是你的责任都揽到自己身上。','否定积极面':'认为做得好的部分「不算数」。'};
+var picked={};
+E('dist').innerHTML=Object.keys(DIST).map(function(k){return '<button data-k="'+k+'">'+k+'</button>'}).join('');
+E('dist').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-k');picked[k]=!picked[k];b.classList.toggle('on',picked[k]);E('distInfo').textContent=k+'：'+DIST[k]})});
+['c3','c8'].forEach(function(id){E(id).addEventListener('input',function(){E(id+'v').textContent=this.value})});
+var cbts=[];try{var _c=store.get('xq_cbt');if(_c&&_c!=='[]')cbts=JSON.parse(_c)}catch(e){}
+function drawCbt(){E('cbtList').innerHTML=cbts.length?cbts.slice().reverse().map(function(c){return '<div class="rec"><div class="t">'+c.d+' · 难受程度 '+c.b+' → '+c.a+(c.b>c.a?'　<span class="drop">下降 '+(c.b-c.a)+'</span>':'')+'</div><div>原来的想法：'+esc(c.th)+'</div><div class="bal">更平衡的想法：'+esc(c.bal)+'</div></div>'}).join(''):'<p class="empty">还没有记录。下次被一个念头困住时，来这里写一写。</p>'}
+drawCbt();
+E('cbtSave').addEventListener('click',function(){var th=E('c2').value.trim(),bal=E('c7').value.trim();if(!th||!bal){toast('至少填写第 2 步「想法」和第 7 步「更平衡的想法」。');return}
+cbts.push({d:fmt(new Date()),th:th,b:+E('c3').value,a:+E('c8').value,bal:bal});store.set('xq_cbt',JSON.stringify(cbts));
+['c1','c2','c5','c6','c7'].forEach(function(i){E(i).value=''});picked={};E('dist').querySelectorAll('button').forEach(function(b){b.classList.remove('on')});drawCbt()});
+E('aiBal').addEventListener('click',function(){var c=cfg(),btn=this;if(!c.key){openSet();return}var th=E('c2').value.trim();if(!th){toast('先在第 2 步写下那个想法。');return}
+btn.textContent='晴苗正在想…';
+fetch(c.url.replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers:headersFor(c),body:JSON.stringify({model:c.model,temperature:.6,messages:[{role:'system',content:'你是温暖的心理陪伴者，运用认知行为疗法帮助用户写出一个更平衡、更现实的替代想法。只输出这一句替代想法，不超过60字，不要说教，不要引号。'},{role:'user',content:'情境：'+E('c1').value+'\n自动想法：'+th+'\n可能的思维陷阱：'+Object.keys(picked).filter(function(k){return picked[k]}).join('、')+'\n支持证据：'+E('c5').value+'\n反对证据：'+E('c6').value}]})})
+.then(function(r){if(!r.ok)throw new Error();return r.json()}).then(function(j){E('c7').value=(j.choices[0].message.content||'').trim();btn.textContent='再想一个'})
+.catch(function(){btn.textContent='连接失败，点我重试'})});
+
+/* ===== three good things ===== */
+var goods=[];try{var _g=store.get('xq_good');if(_g&&_g!=='[]')goods=JSON.parse(_g)}catch(e){}
+function drawGood(){var days=[],cnt=0;for(var i=6;i>=0;i--){var k=dayKey(new Date(Date.now()-i*864e5)),has=goods.some(function(g){return g.k===k});if(has)cnt++;days.push('<i class="'+(has?'f':'')+'"></i>')}
+E('gStreak').innerHTML=days.join('');E('gTitle').textContent=cnt?'最近七天，你记下了 '+cnt+' 天的好事':'最近七天';
+E('gList').innerHTML=goods.length?goods.slice(-7).reverse().map(function(g){return '<div class="rec"><div class="t">'+g.d+'</div>'+g.items.map(function(x){return '<div class="bal">· '+esc(x)+'</div>'}).join('')+'</div>'}).join(''):'<p class="empty">写下今天的第一件好事吧。</p>'}
+drawGood();
+E('gSave').addEventListener('click',function(){var it=['g1','g2','g3'].map(function(i){return E(i).value.trim()}).filter(Boolean);if(!it.length)return;var k=dayKey();
+goods=goods.filter(function(g){return g.k!==k});goods.push({k:k,d:fmt(new Date()),items:it});store.set('xq_good',JSON.stringify(goods));['g1','g2','g3'].forEach(function(i){E(i).value=''});drawGood()});
+
+/* ===== articles ===== */
+var ARTS=[
+['考试焦虑：紧张到脑子一片空白怎么办','学业','<b>表现</b>：考前心慌、失眠、复习时注意力涣散，考场上大脑空白。<br><b>为什么</b>：适度紧张能提高表现，但当我们把一次考试和「人生成败」绑在一起时，紧张就会越过最佳点。<br><b>怎么做</b>：把复习拆成每天能完成的小块；考前一晚保证睡眠，比多背一页更有用；进考场前做两轮 4-7-8 呼吸；遇到不会的题先跳过，稳住节奏。'],
+['失眠：越想睡越睡不着','生活','<b>表现</b>：躺下超过 30 分钟睡不着、夜里反复醒、早醒，白天没精神。<br><b>为什么</b>：压力让大脑保持警觉；睡前刷手机，屏幕光和信息刺激也会推迟睡意。<br><b>怎么做</b>：每天固定时间起床（比固定入睡时间更重要）；床只用来睡觉；睡不着就起来做点安静的事，困了再回去；睡前把担心的事写在纸上，告诉自己「明天再处理」。严重失眠超过一个月，建议就医。'],
+['拖延：不是懒，是害怕','学业','<b>表现</b>：明知该做却一拖再拖，截止前熬夜赶工，事后自责。<br><b>为什么</b>：拖延常常是在逃避任务带来的负面情绪——怕做不好、任务太模糊、太大。<br><b>怎么做</b>：把任务拆到「五分钟就能开始」的粒度；用番茄钟（25 分钟专注 + 5 分钟休息）；手机放远一点；对自己宽容一点，自责只会让下一次更难开始。'],
+['宿舍矛盾：怎么开口不伤和气','人际','<b>表现</b>：作息、卫生、噪音上的摩擦慢慢积累，见面尴尬，回宿舍都有压力。<br><b>怎么做</b>：选双方都冷静的时候沟通；用「我感到……因为……希望……」表达，而不是指责；先提一个具体的小请求；一起定几条宿舍约定。沟通无效时，可以请辅导员协调。'],
+['失恋：允许自己难过一阵子','情感','<b>表现</b>：反复回想、情绪低落、食欲和睡眠变差，难以集中精力。<br><b>为什么</b>：失恋的痛是真实的，研究发现它和身体疼痛会激活相近的大脑区域。<br><b>怎么做</b>：允许自己难过，不急着「走出来」；减少查看对方动态；和朋友多待在一起；把精力放回规律的作息和运动。低落持续超过两周、影响学习生活时，请寻求心理咨询。'],
+['考研、考公、求职：面对不确定的未来','发展','<b>表现</b>：对未来迷茫，总拿自己和别人比，害怕选错。<br><b>怎么做</b>：把担心写下来，分成「我能控制的」和「我控制不了的」，力气只花在前者；给自己定阶段目标，而不是只盯着最终结果；少在社交媒体上看别人的进度；学校就业指导中心可以帮你做职业规划。'],
+['科研压力：实验不顺、论文被拒','科研','<b>表现</b>：反复失败后自我怀疑，担心延毕，害怕组会。<br><b>为什么</b>：科研本身就是失败率高、反馈周期长的工作，挫败感是常态，不代表你能力不行。<br><b>怎么做</b>：把大目标拆成每周可完成的小任务并记录进展；主动、定期和导师同步，而不是等出了成果才汇报；和同门互相支持；保留一项与科研无关的爱好。'],
+['与导师沟通：从害怕到有效','科研','<b>怎么做</b>：每次见面前准备一页纸——做了什么、遇到什么问题、需要导师给什么建议；有分歧时先确认对方的期望，再说明自己的困难和方案；沟通后用文字总结发给导师确认。长期严重冲突时，可以向学院研究生管理部门求助。'],
+['职业倦怠：教职工也需要被照顾','工作','<b>表现</b>：持续疲惫、对工作提不起热情、成就感下降，容易烦躁。<br><b>怎么做</b>：给工作设边界，下班后尽量不处理非紧急消息；每周留出完全属于自己的时间；和同事交流，你并不孤单；学校工会和心理中心同样面向教职工开放。'],
+['什么时候应该找专业帮助？','求助','出现以下情况时，建议尽快预约心理咨询或到医院精神心理科就诊：<br>· 情绪低落、焦虑持续两周以上<br>· 明显影响到学习、工作和睡眠<br>· 出现伤害自己或不想活的念头（请立即拨打 12356 或 120）<br>寻求专业帮助，就像感冒了去看医生一样正常。']];
+function drawArts(q){q=(q||'').trim();var list=ARTS.filter(function(a){return !q||(a[0]+a[1]+a[2]).indexOf(q)>-1});
+E('arts').innerHTML=list.length?list.map(function(a){return '<details class="art"><summary>'+a[0]+'<span>'+a[1]+'</span></summary><div class="body">'+a[2]+'</div></details>'}).join(''):'<p class="empty">没有找到相关内容，试试和晴苗聊聊？</p>'}
+drawArts();E('lq').addEventListener('input',function(){drawArts(this.value)});
+
+/* ===== report extension ===== */
+var _rb=reportBody;reportBody=function(r){var lc=cbts[cbts.length-1];var extra='<div class="panel"><h3>自助练习</h3><div class="kv"><div><small>想法整理</small><b>'+cbts.length+' 次</b></div><div><small>三件好事</small><b>'+goods.length+' 天</b></div><div><small>连续陪伴</small><b>'+(store.get('xq_streak')||1)+' 天</b></div></div>'+
+(lc?'<p style="font-size:14px;color:var(--page-ink2);margin-top:12px">最近一次想法整理后，难受程度从 '+lc.b+' 降到 '+lc.a+'。</p>':'')+'</div>';
+var h=_rb(r),i=h.indexOf('<div class="panel"><h3>晴苗的建议');return i<0?h+extra:h.slice(0,i)+extra+h.slice(i)};
+
+
+/* ===== rules layer: toast, landing, reveals ===== */
+var toastEl=document.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl);var tT;
+window.toast=function(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){toastEl.classList.remove('on')},3200)};
+var shell=E('shell');
+function enter(){shell.classList.remove('landing');go('chat');if(!(me&&IDS[me])){renderIds();E('idModal').classList.add('on')}}
+document.querySelectorAll('[data-enter]').forEach(function(b){b.addEventListener('click',enter)});
+E('toHome').addEventListener('click',function(){shell.classList.add('landing');document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-home')});E('v-home').scrollTop=0});
+document.querySelectorAll('.lnav a[href^="#l-"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})})});
+document.querySelector('[data-priv]').addEventListener('click',function(e){e.preventDefault();toast('晴苗不收集姓名和学号，所有记录只保存在你的浏览器里。')});
+var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var tg=E('tagline');tg.innerHTML=tg.innerHTML.split('<br>').map(function(line){return line.split('').map(function(ch){return '<span class="w">'+ch+'</span>'}).join('')}).join('<br>');
+if('IntersectionObserver' in window&&!RM){var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{root:E('v-home'),threshold:.15});document.querySelectorAll('.rv').forEach(function(x){ro.observe(x)});
+var ws=tg.querySelectorAll('.w'),ticking=false,home=E('v-home');
+home.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){var line=home.clientHeight*0.62;ws.forEach(function(w){w.classList.toggle('on',w.getBoundingClientRect().top<line)});ticking=false})},{passive:true})}
+else{document.querySelectorAll('.rv').forEach(function(x){x.classList.add('in')});tg.querySelectorAll('.w').forEach(function(w){w.classList.add('on')})}
+
+
+/* ===== one click demo data ===== */
+
+
+/* ===== hero live chat loop ===== */
+(function(){var mock=document.querySelector('.mock');if(!mock||RM)return;
+var MK=mock.querySelector('.mark').outerHTML;
+var CV=[
+['马上期末了，我好焦虑，感觉要挂科','快考试了心里发慌，其实说明你很在乎。最让你担心的是哪一门？我们先一起做四轮呼吸，让心跳慢下来。',['4·7·8 呼吸练习','GAD-7 焦虑自测'],0],
+['实验又失败了，我是不是不适合读研','连着失败真的很磨人。不过实验不顺几乎是每个研究生的日常，它说明这一步要调整，不说明你不行。最近卡在哪一步？',['想法整理','科研压力科普'],0],
+['凌晨两点了还睡不着','夜深了还醒着，一定很累吧。要不要先听一会儿雨声？睡前反复想的那件事，愿意说说吗？',['放松声音 · 雨声','失眠应对'],0],
+['室友老是半夜开灯打游戏，说了好几次也没用','这种事反复发生真的很累人。可以试试「我感到……因为……希望……」的方式提一次具体的请求，比如约定十二点后关灯。要不要先去想法整理，把你想说的话理一理？',['想法整理','宿舍矛盾科普'],0],
+['导师又说我数据有问题，感觉自己什么都做不好','组会上被指出问题，当下很难受吧。不过「数据有问题」说明的是这一步要调整，不是说你整个人不行。要不要把这个想法写进想法整理，看看证据站在哪一边？',['想法整理','科研压力科普'],0],
+['投了二十多份简历都没回复，是不是我真的不行','反复没有回音，确实容易怀疑自己。但这更可能是时机和匹配度的问题，不是你不够好。要不要先去就业指导中心看看简历，或者和晴苗一起理一理方向？',['就业焦虑科普','预约咨询'],0],
+['我觉得活着没什么意思','我听到了，谢谢你愿意告诉我。你现在安全吗？请现在就拨打心理援助热线 12356，我会一直在这里陪你。',['心理援助热线 12356','学校心理中心'],1]];
+var order=CV.map(function(_,i){return i});for(var s1=order.length-1;s1>0;s1--){var j1=Math.floor(Math.random()*(s1+1));var tmp=order[s1];order[s1]=order[j1];order[j1]=tmp}
+var crisisIdx=order.indexOf(CV.findIndex(function(c){return c[3]}));if(crisisIdx>-1&&crisisIdx<order.length-1){order.splice(crisisIdx,1);order.push(CV.findIndex(function(c){return c[3]}))}
+var k=0,timers=[];function later(f,t){timers.push(setTimeout(f,t))}
+function play(){var c=CV[order[k%order.length]];k++;mock.innerHTML='<div class="mu hide"></div><div class="mb hide">'+MK+'<span></span></div><div class="mt hide"></div>';
+var u=mock.children[0],b=mock.children[1],t=mock.children[2],sp=b.querySelector('span');u.textContent=c[0];t.innerHTML=c[2].map(function(x){return '<span>'+x+'</span>'}).join('');
+if(c[3]){b.style.cssText='background:#F6E6DF;border:1px solid #E3B3A3;border-radius:12px;padding:8px 12px'}else b.removeAttribute('style');
+later(function(){u.classList.remove('hide')},200);
+later(function(){b.classList.remove('hide');sp.innerHTML='<span class="dots"><span></span><span></span><span></span></span>'},900);
+later(function(){var i=0,iv=setInterval(function(){i+=1;sp.textContent=c[1].slice(0,i);if(i>=c[1].length){clearInterval(iv);t.classList.remove('hide');later(play,3600)}},45);timers.push(iv)},1800)}
+play()})();
+
+
+
+
+
+
+HOOK['persp']=function(){if(this._init)return;this._init=1;
+var persps=[];try{persps=JSON.parse(store.get('xq_persp')||'[]')}catch(e){}
+var ANGLES=[
+{k:'practical',label:'务实的朋友',cls:'a1',icon:'🔧',offline:function(t){return '先把问题拆开看：哪一部分是你能直接改变的？先从能动手的那一小步开始，而不是一次性解决全部。'}},
+{k:'optimistic',label:'乐观的旁观者',cls:'a2',icon:'🌤',offline:function(t){return '换个角度想，这件事会不会只是暂时的？三个月后回头看，它可能没现在感觉的那么大。'}},
+{k:'longterm',label:'十年后的自己',cls:'a3',icon:'🕰',offline:function(t){return '如果十年后的你回头看这件事，大概会怎么说？很多当下觉得过不去的事，后来都变成了一段经历。'}},
+{k:'other',label:'对方的视角',cls:'a4',icon:'🔄',offline:function(t){return '站在对方的角度想想，他/她当时是出于什么考虑？不一定是针对你，可能只是没意识到影响。'}}];
+function drawList(){E('pList').innerHTML=persps.length?persps.slice().reverse().slice(0,10).map(function(p){return '<div class="rec"><div class="t">'+p.d+'</div><div>'+esc(p.issue)+'</div></div>'}).join(''):'<p class="empty">还没有记录，说说现在困住你的事吧。</p>'}
+drawList();
+E('pGen').addEventListener('click',function(){var issue=E('pIssue').value.trim();if(!issue){toast('先说说是什么事。');return}
+var box=E('pResult');box.innerHTML='<div class="panel"><h3>四个角度</h3>'+ANGLES.map(function(a){return '<div class="pcard '+a.cls+'"><h4>'+a.icon+' '+a.label+'</h4><p id="p_'+a.k+'"><span class="dots"><span></span><span></span><span></span></span></p></div>'}).join('')+'</div>';
+var c=cfg(),isL=!!(c.url&&(c.url.indexOf('localhost')>-1||c.url.indexOf('127.0.0.1')>-1)),useLLM=!!(c.url&&c.model&&(c.key||isL));
+ANGLES.forEach(function(a){var target=document.getElementById('p_'+a.k);
+if(!useLLM){target.textContent=a.offline(issue);return}
+fetch(c.url.replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers:headersFor(c),body:JSON.stringify({model:c.model,temperature:0.8,messages:[{role:'system',content:'你在扮演"'+a.label+'"这个角色，给对方的困扰提供一个该角色会有的独特视角。口语化，2-3句话，不说教，不重复问题本身，直接给出这个角度的看法。'},{role:'user',content:'我遇到的事：'+issue}]})})
+.then(function(r){return r.text()}).then(function(t){var j=JSON.parse(t);var txt=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||'').trim();target.textContent=txt||a.offline(issue)})
+.catch(function(){target.textContent=a.offline(issue)})});
+persps.push({d:fmt(new Date()),issue:issue});store.set('xq_persp',JSON.stringify(persps));drawList();
+});
+};
+
+})();
+</script>
+</body></html>
